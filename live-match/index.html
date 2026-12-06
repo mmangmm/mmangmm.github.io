@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>라이브 매치 — 실시간 데이터로 그리는 축구 중계</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="실시간 경기 이벤트 데이터만 받아서 선수 움직임을 시뮬레이션으로 채워 게임처럼 보여 주는 데모">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="pitch" aria-label="경기 화면"></canvas>
+
+<div id="hud" hidden>
+  <div id="scoreboard">
+    <span class="tm"><i id="hKit" class="kit"></i><b id="hName">HOM</b></span>
+    <span id="score">0 - 0</span>
+    <span class="tm"><b id="aName">AWY</b><i id="aKit" class="kit"></i></span>
+    <span id="clock">00:00</span>
+    <span id="period">킥오프 전</span>
+  </div>
+  <div id="banner" role="status" aria-live="polite"></div>
+
+  <aside id="feed">
+    <button id="feedToggle" class="head" type="button">
+      <span><i class="dot"></i>수신한 이벤트</span><small id="queue">실시간</small>
+    </button>
+    <div class="body">
+      <dl id="stats">
+        <dt>점유율</dt><dd><div class="poss"><i id="possH"></i></div><small id="possTxt">50% · 50%</small></dd>
+        <dt>슈팅 (유효)</dt><dd id="shots">0 (0) · 0 (0)</dd>
+        <dt>코너킥</dt><dd id="corners">0 · 0</dd>
+      </dl>
+      <p class="teams"><span id="stHome"></span><span id="stAway"></span></p>
+      <ol id="log"></ol>
+      <p class="note"><span id="source"></span> <span id="status"></span><br>경기장의 선수 움직임은 실제 위치가 아니라, 받은 이벤트에 맞춰 만든 장면이에요.</p>
+    </div>
+  </aside>
+
+  <nav id="controls" aria-label="화면">
+    <button type="button" data-cam="broadcast" aria-pressed="true">중계</button>
+    <button type="button" data-cam="tactical" aria-pressed="false">전술</button>
+    <button type="button" data-cam="close" aria-pressed="false">근접</button>
+    <button type="button" id="sound" aria-pressed="true">소리</button>
+    <button type="button" id="menu">나가기</button>
+  </nav>
+</div>
+
+<section id="start">
+  <div class="panel">
+    <p class="kicker">LIVE MATCH · 데모</p>
+    <h1>중계 영상 없이,<br>데이터로 그리는 축구 중계</h1>
+    <p class="lead">실시간 경기 이벤트(골 · 슈팅 · 코너킥 · 카드 · 교체)만 받아서, 그 사이 선수들의 움직임은 시뮬레이션으로 채워 게임처럼 보여 줘요.</p>
+
+    <div class="cards">
+      <article class="card">
+        <h2>데모 경기</h2>
+        <p>가상의 두 팀이 뛰는 90분 경기를 실시간 피드처럼 하나씩 흘려 보내요. 실제 리그나 선수와는 상관없어요.</p>
+        <label>속도
+          <select id="speed">
+            <option value="6">빠르게 · 1분 = 6초</option>
+            <option value="8" selected>보통 · 1분 = 8초</option>
+            <option value="20">느리게 · 1분 = 20초</option>
+            <option value="60">실제 시간 · 1분 = 60초</option>
+          </select>
+        </label>
+        <button id="demoGo" class="go" type="button">데모 경기 시작</button>
+      </article>
+
+      <article class="card">
+        <h2>실제 경기 (API-Football)</h2>
+        <p><a href="https://www.api-football.com/" target="_blank" rel="noopener">API-Football</a> 키가 있으면 지금 진행 중인 경기의 이벤트를 받아 그려요.</p>
+        <label>API 키 <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="api-sports.io 키"></label>
+        <label>갱신 간격
+          <select id="poll">
+            <option value="15">15초</option>
+            <option value="30" selected>30초</option>
+            <option value="60">60초</option>
+          </select>
+        </label>
+        <div class="row"><button id="apiFind" class="go" type="button">진행 중인 경기 찾기</button><button id="apiForget" class="ghost" type="button">키 지우기</button></div>
+        <p id="apiMsg" class="msg"></p>
+        <div id="apiList"></div>
+        <p class="fine">키는 이 브라우저에만 저장되고 api-sports.io로만 보내요. 무료 요금제는 하루 100번 요청할 수 있어서, 30초 간격이면 약 50분 볼 수 있어요.</p>
+      </article>
+    </div>
+
+    <details class="how">
+      <summary>어떻게 작동하나요?</summary>
+      <ol>
+        <li><b>피드</b> — 이벤트만 받아요. 영상도, 선수 좌표도 받지 않아요.</li>
+        <li><b>지시</b> — "23분 홈팀 골"이 들어오면 홈팀이 공을 되찾고 공격을 만들어 골을 넣는 장면을 짜요.</li>
+        <li><b>시뮬레이션</b> — 이벤트가 없는 동안엔 슈팅 없이 공을 돌려요. 점유율 통계에 맞춰 어느 팀이 공을 더 오래 갖는지 정해요.</li>
+        <li><b>지연</b> — 장면을 만드는 데 몇 초가 걸리고, 데이터 자체도 실제 경기보다 늦게 와요. 이벤트가 몰리면 장면을 짧게 줄여 따라잡아요.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
