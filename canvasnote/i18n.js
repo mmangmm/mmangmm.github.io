@@ -55,6 +55,7 @@ window.CN_I18N = {
     ["Notebook", "Notebook — handwriting with pen, highlighter and colored pencil"], ["Diary", "Diary — mark dates on the yearly planner"]],
   imgAlt: "Canvas Note on Mac",
   doc: {"icon": "Add icon", "cover": "Add cover", "count": "{n} characters", "title": "Trip plan", "d1": "Day 1", "todo": ["Pick up the rental car at the airport", "Walk on Hyeopjae Beach", "Black pork for dinner"], "d2": "Day 2", "list": ["Seongsan Ilchulbong early in the morning", "Gogi-guksu for lunch", "Ferry to Udo in the afternoon"], "quote": "If it rains, go to the museum instead"},
+  board: {"title": "Jeju trip", "saved": "Saved", "side": ["Select", "Pen", "Notebook", "Diary", "Note", "Doc", "Folder", "Photo", "Link", "Record", "Connect"], "n1": ["Jeju, 4 days", "· Book the flights", "· Rent a car", "· Climb at least one oreum"], "n2": ["To pack", "Camera · charger · jacket · sunscreen"], "sketch": "Trip sketch", "diary": "2026 Diary", "food": "Food spots"},
   uses: { eyebrow: "Use cases", title: "What people use it for", sub: "Gather everything you need on one canvas and organize it at a glance.", items: [
     ["Trip planning", "To-do notes, a day-by-day itinerary, hand-drawn sketches and dates marked in your diary — all on one canvas."],
     ["Classes and exams", "A folder per subject, notes on lecture PDFs, notes taken while recording, flashcards and today’s review."],
@@ -99,6 +100,7 @@ window.CN_I18N = {
     ["ノートブック", "ノートブック — ペン・蛍光ペン・色鉛筆で手書き"], ["ダイアリー", "ダイアリー — 年間プランナーに日付をマーク"]],
   imgAlt: "Canvas Note Macアプリの画面",
   doc: {"icon": "アイコンを追加", "cover": "カバーを追加", "count": "{n}文字", "title": "旅行の予定", "d1": "1日目", "todo": ["空港でレンタカーを受け取る", "挟才ビーチを散歩", "夕食は黒豚"], "d2": "2日目", "list": ["朝早く城山日出峰へ", "昼食はコギグクス", "午後は牛島へ船で"], "quote": "雨なら博物館に変更"},
+  board: {"title": "済州旅行", "saved": "保存済み", "side": ["選択", "ペン", "ノート", "ダイアリー", "メモ", "書類", "フォルダ", "写真", "リンク", "録音", "つなぐ"], "n1": ["済州 3泊4日", "· 飛行機を予約", "· レンタカーを借りる", "· オルムに一つは登る"], "n2": ["持ち物", "カメラ・充電器・上着・日焼け止め"], "sketch": "旅行スケッチ", "diary": "2026 ダイアリー", "food": "グルメリスト"},
   uses: { eyebrow: "使い方", title: "こんなときに", sub: "必要なものを1枚のキャンバスに集めて、ひと目で整理できます。", items: [
     ["旅行の計画", "ToDoメモ、日ごとの旅程、手描きのスケッチ、ダイアリーの日付をすべて1枚に。"],
     ["授業・試験勉強", "科目ごとのフォルダ、講義PDFへの書き込み、録音しながらのメモ、暗記カードと今日の復習。"],
@@ -143,6 +145,7 @@ window.CN_I18N = {
     ["Cuaderno", "Cuaderno — escritura a mano con pluma, marcador y lápiz de color"], ["Agenda", "Agenda — marca fechas en el planificador anual"]],
   imgAlt: "Canvas Note en Mac",
   doc: {"icon": "Añadir icono", "cover": "Añadir portada", "count": "{n} caracteres", "title": "Plan del viaje", "d1": "Día 1", "todo": ["Recoger el coche de alquiler en el aeropuerto", "Paseo por la playa de Hyeopjae", "Cerdo negro para cenar"], "d2": "Día 2", "list": ["Seongsan Ilchulbong a primera hora", "Gogi-guksu para comer", "Barco a Udo por la tarde"], "quote": "Si llueve, cambiar al museo"},
+  board: {"title": "Viaje a Jeju", "saved": "Guardado", "side": ["Elegir", "Lápiz", "Cuaderno", "Agenda", "Nota", "Doc.", "Carpeta", "Foto", "Enlace", "Grabar", "Unir"], "n1": ["Jeju, 4 días", "· Reservar los vuelos", "· Alquilar un coche", "· Subir al menos un oreum"], "n2": ["Para llevar", "Cámara · cargador · abrigo · crema"], "sketch": "Bocetos del viaje", "diary": "Agenda 2026", "food": "Restaurantes"},
   uses: { eyebrow: "Usos", title: "Para qué sirve", sub: "Reúne todo lo que necesitas en un lienzo y organízalo de un vistazo.", items: [
     ["Planear un viaje", "Notas de tareas, itinerario día a día, bocetos a mano y fechas marcadas en la agenda, todo en un lienzo."],
     ["Clases y exámenes", "Una carpeta por asignatura, apuntes sobre los PDF de clase, notas mientras grabas, tarjetas de memoria y el repaso de hoy."],
@@ -187,6 +190,7 @@ window.CN_I18N = {
     ["Notizbuch", "Notizbuch – Handschrift mit Stift, Textmarker und Buntstift"], ["Tagebuch", "Tagebuch – Tage im Jahresplaner markieren"]],
   imgAlt: "Canvas Note auf dem Mac",
   doc: {"icon": "Symbol hinzufügen", "cover": "Titelbild hinzufügen", "count": "{n} Zeichen", "title": "Reiseplan", "d1": "Tag 1", "todo": ["Mietwagen am Flughafen abholen", "Spaziergang am Hyeopjae-Strand", "Abends schwarzes Schwein"], "d2": "Tag 2", "list": ["Früh morgens zum Seongsan Ilchulbong", "Mittags Gogi-Guksu", "Nachmittags mit der Fähre nach Udo"], "quote": "Bei Regen stattdessen ins Museum"},
+  board: {"title": "Jeju-Reise", "saved": "Gesichert", "side": ["Wählen", "Stift", "Notizbuch", "Kalender", "Notiz", "Dok.", "Ordner", "Foto", "Link", "Audio", "Verbinden"], "n1": ["Jeju, 4 Tage", "· Flüge buchen", "· Mietwagen leihen", "· Einen Oreum besteigen"], "n2": ["Mitnehmen", "Kamera · Akku · Jacke · Sonnencreme"], "sketch": "Reiseskizze", "diary": "Tagebuch 2026", "food": "Restaurants"},
   uses: { eyebrow: "Einsatz", title: "Wofür man es nutzt", sub: "Sammle alles, was du brauchst, auf einer Leinwand und behalte den Überblick.", items: [
     ["Reiseplanung", "Aufgabennotizen, Tagesplan, Handskizzen und markierte Tage im Tagebuch – alles auf einer Leinwand."],
     ["Unterricht und Prüfungen", "Ein Ordner pro Fach, Notizen auf Vorlesungs-PDFs, Mitschriften beim Aufnehmen, Lernkarten und die heutige Wiederholung."],
@@ -231,6 +235,7 @@ window.CN_I18N = {
     ["Carnet", "Carnet — écriture manuscrite au stylo, au surligneur et au crayon de couleur"], ["Agenda", "Agenda — marquez des dates dans le planificateur annuel"]],
   imgAlt: "Canvas Note sur Mac",
   doc: {"icon": "Ajouter une icône", "cover": "Ajouter une couverture", "count": "{n} caractères", "title": "Programme du voyage", "d1": "Jour 1", "todo": ["Récupérer la voiture de location à l’aéroport", "Balade sur la plage de Hyeopjae", "Porc noir au dîner"], "d2": "Jour 2", "list": ["Seongsan Ilchulbong tôt le matin", "Gogi-guksu au déjeuner", "Bateau pour Udo l’après-midi"], "quote": "S’il pleut, aller plutôt au musée"},
+  board: {"title": "Voyage à Jeju", "saved": "Enregistré", "side": ["Choisir", "Stylo", "Carnet", "Agenda", "Note", "Doc", "Dossier", "Photo", "Lien", "Audio", "Relier"], "n1": ["Jeju, 4 jours", "· Réserver les vols", "· Louer une voiture", "· Gravir au moins un oreum"], "n2": ["À emporter", "Appareil · chargeur · veste · crème"], "sketch": "Croquis du voyage", "diary": "Agenda 2026", "food": "Bonnes adresses"},
   uses: { eyebrow: "Usages", title: "À quoi ça sert", sub: "Rassemblez tout ce dont vous avez besoin sur une toile et organisez-le d’un coup d’œil.", items: [
     ["Préparer un voyage", "Notes de tâches, programme jour par jour, croquis à main levée et dates marquées dans l’agenda, sur une même toile."],
     ["Cours et examens", "Un dossier par matière, des annotations sur les PDF de cours, des notes prises en enregistrant, des cartes mémoire et la révision du jour."],
@@ -275,6 +280,7 @@ window.CN_I18N = {
     ["Quaderno", "Quaderno — scrittura a mano con penna, evidenziatore e matita colorata"], ["Agenda", "Agenda — segna le date nel planner annuale"]],
   imgAlt: "Canvas Note su Mac",
   doc: {"icon": "Aggiungi icona", "cover": "Aggiungi copertina", "count": "{n} caratteri", "title": "Programma del viaggio", "d1": "Giorno 1", "todo": ["Ritirare l’auto a noleggio in aeroporto", "Passeggiata sulla spiaggia di Hyeopjae", "Maiale nero a cena"], "d2": "Giorno 2", "list": ["Seongsan Ilchulbong di primo mattino", "Gogi-guksu a pranzo", "Traghetto per Udo nel pomeriggio"], "quote": "Se piove, si va al museo"},
+  board: {"title": "Viaggio a Jeju", "saved": "Salvato", "side": ["Scegli", "Penna", "Quaderno", "Agenda", "Nota", "Doc", "Cartella", "Foto", "Link", "Audio", "Collega"], "n1": ["Jeju, 4 giorni", "· Prenotare i voli", "· Noleggiare l’auto", "· Salire almeno un oreum"], "n2": ["Da portare", "Fotocamera · caricatore · giacca"], "sketch": "Schizzo del viaggio", "diary": "Agenda 2026", "food": "Ristoranti"},
   uses: { eyebrow: "Usi", title: "A cosa serve", sub: "Raccogli tutto ciò che ti serve su una tela e organizzalo a colpo d’occhio.", items: [
     ["Organizzare un viaggio", "Note di cose da fare, programma giorno per giorno, schizzi a mano e date segnate in agenda, su un’unica tela."],
     ["Lezioni ed esami", "Una cartella per materia, appunti sui PDF delle lezioni, note prese mentre registri, flashcard e il ripasso di oggi."],

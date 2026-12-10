@@ -76,6 +76,19 @@
   .stage img { display:block; width:100%; height:auto; border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,.13); border:1px solid var(--line); background:#fbfaf8; }
   .stage img.page { max-width:760px; margin:0 auto; }
   .stage figcaption { margin-top:12px; font-size:15px; color:var(--faint); text-align:center; }
+  /* 판 화면 — 실제 맥 앱 화면 위에 한글 자리만 고른 언어 글로 덮는다(한국어는 원래 화면 그대로) */
+  [hidden] { display:none !important; }
+  .board { position:relative; container-type:inline-size; line-height:1; }
+  .board > img { display:block; width:100%; height:auto; }
+  .board .o { position:absolute; display:flex; align-items:center; white-space:nowrap; overflow:visible; color:#2b2b2b;
+    font-size:calc(var(--fs) * 100cqw / 1800); height:calc(var(--h) * 100cqw / 1800); min-width:calc(var(--w) * 100cqw / 1800); }
+  .board .o.c { transform:translateX(-50%); justify-content:center; }
+  .board .dc { position:absolute; left:44.5%; top:33.5%; width:7.8%; height:12.9%; background:#fff; overflow:hidden; padding-top:calc(2 * 100cqw / 1800); }
+  .board .dc b { display:block; font-size:calc(11 * 100cqw / 1800); margin:calc(1 * 100cqw / 1800) 0 calc(6 * 100cqw / 1800) calc(4 * 100cqw / 1800); }
+  .board .dc i { display:block; font-style:normal; color:#555; font-size:calc(6.2 * 100cqw / 1800); line-height:calc(9.9 * 100cqw / 1800);
+    margin-left:calc(4 * 100cqw / 1800); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stage .board { border-radius:14px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.13); border:1px solid var(--line); }
+  .feature .media .board { border-radius:12px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.11); border:1px solid var(--line); }
   /* 문서 화면 — 맥 앱 문서 화면을 글자로 다시 그려 언어마다 바뀌게 */
   .docmock { position:relative; background:#faf8f5; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.11); border:1px solid var(--line);
     padding:62px 30px 26px; color:#1f1f1f; line-height:1.5; overflow:hidden; }
@@ -205,6 +218,7 @@
     <div class="tabs" role="tablist" id="tabs"></div>
     <figure class="stage">
       <img id="stage-img" src="img/board.jpg" width="1800" height="844" alt="">
+      <div id="stage-board" class="board" hidden></div>
       <div id="stage-doc" class="docmock" hidden></div>
       <figcaption id="stage-cap"></figcaption>
     </figure>
@@ -217,7 +231,7 @@
     <div class="uses" id="uses-list"></div>
   </section>
 
-  <div class="feature" id="place"><div class="copy"></div><div class="media"><img src="img/board.jpg" loading="lazy" alt=""></div></div>
+  <div class="feature" id="place"><div class="copy"></div><div class="media"><div class="board"></div></div></div>
   <div class="feature flip" id="write"><div class="copy"></div><div class="media"><div class="docmock"></div><div style="height:14px"></div><img src="img/notebook.jpg" loading="lazy" alt=""></div></div>
   <div class="feature full" id="study"><div class="copy"></div></div>
   <div class="feature" id="plan"><div class="copy"></div><div class="media"><img src="img/diary.jpg" loading="lazy" alt=""></div></div>
@@ -256,7 +270,7 @@
   © 버터필름 · Butter Film
 </footer>
 
-<script src="i18n.js?v=3"></script>
-<script src="home.js?v=2"></script>
+<script src="i18n.js?v=5"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>

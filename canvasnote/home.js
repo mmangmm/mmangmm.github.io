@@ -4,7 +4,9 @@
   const T = window.CN_I18N, LANGS = Object.keys(T);
   const SECS = ["place", "write", "study", "plan", "show", "connect"];
   const EMOJI = ["🧳", "📚", "🎤", "💡"];
-  const TABS = [["img/board.jpg", false], [null, true], ["img/notebook.jpg", true], ["img/diary.jpg", true]];
+  const TABS = [["board"], ["doc"], ["img/notebook.jpg", true], ["img/diary.jpg", true]];
+  // 판 화면(img/board.jpg, 1800×844)에서 한글이 있는 자리: [가운데 정렬?, x, y, 덮을 폭, 높이, 바탕색, 글자 크기, 굵기, 글색]
+  const SIDE_Y = [129, 184, 238, 292, 401, 455, 510, 564, 618, 673, 727];
   let tab = 0;
 
   function pick() {
@@ -37,12 +39,38 @@
     box.replaceChildren(el("div", "cnt", c.count.replace("{n}", n)), add, el("h4", "", c.title), el("h5", "", c.d1), todo, el("h5", "", c.d2), list, el("blockquote", "", c.quote));
   }
 
+  function renderBoard(box, d) {
+    const img = new Image(); img.src = "img/board.jpg"; img.width = 1800; img.height = 844; img.alt = d.imgAlt; img.loading = "lazy";
+    box.replaceChildren(img);
+    const b = d.board; if (!b) return;   // 한국어: 원래 화면 그대로
+    const put = (text, center, x, y, w, h, bg, fs, fw, col) => {
+      const o = el("span", "o" + (center ? " c" : ""), text);
+      o.style.cssText = `left:${x / 18}%;top:${y / 8.44}%;--w:${w};--h:${h};--fs:${fs};background:${bg};font-weight:${fw || 400};color:${col || "#2b2b2b"}`;
+      box.append(o);
+    };
+    put(b.title, false, 108, 14, 70, 22, "#fbfaf7", 14, 600);
+    put(b.saved, false, 1726, 15, 40, 18, "#fbfaf7", 12, 400, "#8b8b8b");
+    b.side.forEach((t, k) => put(t, true, 55, SIDE_Y[k] - 7, 46, 17, k === 0 ? "#efeeed" : "#fbfaf7", 9, 400, "#6f6f6f"));
+    put(b.n1[0], false, 452, 289, 228, 20, "#f5eac3", 14, 700);
+    b.n1.slice(1).forEach((t, k) => put(t, false, 452, 319 + k * 21, 228, 17, "#f5eac3", 13.5, 400, "#3a3a3a"));
+    put(b.n2[0], false, 560, 658, 80, 18, "#f7ecc5", 14, 700);
+    put(b.n2[1], false, 560, 687, 200, 17, "#f7ecc5", 12.5, 400, "#3a3a3a");
+    const c = d.doc, dc = el("div", "dc");
+    dc.append(el("b", "", c.title), ...[c.d1, ...c.todo, c.d2, ...c.list, c.quote].map(t => el("i", "", t)));
+    box.append(dc);
+    put(c.title, true, 869, 496, 52, 15, "#fbfaf7", 12.5, 600);
+    put(b.sketch, true, 1164, 527, 62, 15, "#fbfaf7", 12.5, 600);
+    put(b.diary, true, 1432, 554, 82, 15, "#fbfaf7", 12.5, 600);
+    put(b.food, true, 1073, 739, 52, 15, "#fbfaf7", 12.5, 600);
+  }
+
   function showTab(d, i) {
     tab = i;
     document.querySelectorAll("#tabs button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    const img = document.getElementById("stage-img"), doc = document.getElementById("stage-doc");
-    img.hidden = !TABS[i][0]; doc.hidden = !!TABS[i][0];
-    if (TABS[i][0]) { img.src = TABS[i][0]; img.classList.toggle("page", TABS[i][1]); img.alt = d.imgAlt; }
+    const img = document.getElementById("stage-img"), doc = document.getElementById("stage-doc"), board = document.getElementById("stage-board");
+    const t = TABS[i][0], isImg = t !== "board" && t !== "doc";
+    img.hidden = !isImg; doc.hidden = t !== "doc"; board.hidden = t !== "board";
+    if (isImg) { img.src = t; img.classList.toggle("page", TABS[i][1]); img.alt = d.imgAlt; }
     document.getElementById("stage-cap").textContent = d.tabs[i][1];
   }
 
@@ -60,6 +88,7 @@
     menu.append(link("#pricing", d.nav.pricing), link("#devices", d.nav.devices));
     menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { a.closest("details").open = false; }));
 
+    document.querySelectorAll(".board").forEach(b => renderBoard(b, d));
     document.querySelectorAll(".docmock").forEach(b => { renderDoc(b, d.doc); b.setAttribute("role", "img"); b.setAttribute("aria-label", d.imgAlt); });
 
     // 화면 탭
