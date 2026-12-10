@@ -45,8 +45,7 @@
   .panel-in b { display:block; font-size:15px; }
   .panel-in span { display:block; font-size:13px; color:var(--faint); line-height:1.45; }
   .top .get { padding:8px 18px; font-size:15px; }
-  .lang { font-size:14px; color:var(--faint); text-decoration:none; padding:8px 10px; }
-  .menu-m { display:none; }
+    .menu-m { display:none; }
   @media (max-width:860px) {
     .nav { display:none; }
     .brand { flex:1; }
@@ -56,7 +55,6 @@
     .menu-m[open] summary { background:rgba(38,38,38,.06); }
     .menu-m .panel-in { position:absolute; right:0; top:44px; width:min(320px, 88vw); grid-template-columns:1fr; }
     .top .get { padding:8px 14px; font-size:14px; }
-    .lang { display:none; }
   }
 
   .get { display:inline-block; padding:13px 28px; border-radius:999px; background:var(--button); color:#fff; text-decoration:none; font-weight:600; font-size:17px; }
@@ -84,7 +82,7 @@
   .eyebrow { font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--accent); text-transform:uppercase; margin:0 0 6px; }
   h2.title { font-size:clamp(24px, 3.4vw, 32px); line-height:1.3; margin:0 0 8px; letter-spacing:-.01em; }
   .sub { margin:0 0 22px; color:var(--soft); max-width:640px; }
-  .uses { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .uses { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
   .use { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:20px; }
   .use .em { font-size:26px; line-height:1; }
   .use h3 { font-size:17px; margin:12px 0 6px; }
@@ -138,288 +136,108 @@
     .uses, .items, .feature.full .items, .plans { grid-template-columns:1fr; }
     .hero { padding-top:40px; }
   }
+  .lang-pick { position:relative; display:flex; align-items:center; margin-left:6px; }
+  .lang-pick select { appearance:none; -webkit-appearance:none; font:inherit; font-size:14px; color:var(--ink); background:#fdfbf7;
+    border:1px solid var(--line); border-radius:8px; padding:5px 26px 5px 10px; cursor:pointer; }
+  .lang-pick::after { content:""; position:absolute; right:10px; top:50%; width:6px; height:6px; margin-top:-5px;
+    border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:rotate(45deg); pointer-events:none; }
+  .hero h1 { white-space:pre-line; }
+  html:lang(ja) body { word-break:normal; line-break:strict; }
+  @media (max-width:860px) { .lang-pick select { padding:5px 22px 5px 8px; font-size:13px; } .menu-m summary { white-space:nowrap; } }
+  @media (max-width:540px) { .top .get { display:none; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="icon.png" alt="">캔버스 노트</a>
-    <nav class="nav" aria-label="주 메뉴">
+    <a class="brand" href="#top"><img src="icon.png" alt="">Canvas Note</a>
+    <nav class="nav">
       <div class="drop">
-        <button type="button" aria-haspopup="true">기능 ▾</button>
-        <div class="panel"><div class="panel-in">
-          <a href="#place"><b>놓기</b><span>판 위에 카드를 놓고 잇고 묶어요</span></a>
-          <a href="#write"><b>쓰기</b><span>메모 · 문서 · 손글씨 · 녹음</span></a>
-          <a href="#study"><b>공부</b><span>가리개 · 암기 카드 · 오늘 복습</span></a>
-          <a href="#plan"><b>계획</b><span>다이어리 · 할 일 · 캘린더 · 위젯</span></a>
-          <a href="#show"><b>보여 주기</b><span>발표 · 아이폰 리모컨 · 내보내기</span></a>
-          <a href="#connect"><b>함께 · 연결</b><span>동기화 · 함께 쓰기 · AI 연결</span></a>
-        </div></div>
+        <button type="button" aria-haspopup="true"><span data-i="nav.features">기능</span> ▾</button>
+        <div class="panel"><div class="panel-in" id="drop-panel"></div></div>
       </div>
-      <a href="#screens">화면</a>
-      <a href="#uses">쓰임새</a>
-      <a href="#pricing">가격</a>
-      <a href="#devices">기기</a>
+      <a href="#screens" data-i="nav.screens">화면</a>
+      <a href="#uses" data-i="nav.uses">쓰임새</a>
+      <a href="#pricing" data-i="nav.pricing">가격</a>
+      <a href="#devices" data-i="nav.devices">기기</a>
     </nav>
-    <a class="lang" href="#en">English</a>
     <details class="menu-m">
-      <summary>메뉴</summary>
-      <div class="panel-in">
-        <a href="#screens"><b>화면</b></a>
-        <a href="#uses"><b>쓰임새</b></a>
-        <a href="#place"><b>놓기</b><span>판 · 카드 · 선 · 폴더</span></a>
-        <a href="#write"><b>쓰기</b><span>메모 · 문서 · 손글씨 · 녹음</span></a>
-        <a href="#study"><b>공부</b><span>가리개 · 암기 카드 · 오늘 복습</span></a>
-        <a href="#plan"><b>계획</b><span>다이어리 · 할 일 · 캘린더</span></a>
-        <a href="#show"><b>보여 주기</b><span>발표 · 리모컨 · 내보내기</span></a>
-        <a href="#connect"><b>함께 · 연결</b><span>동기화 · 함께 쓰기 · AI</span></a>
-        <a href="#pricing"><b>가격</b></a>
-        <a href="#devices"><b>기기</b></a>
-        <a href="#en"><b>English</b></a>
-      </div>
+      <summary data-i="nav.menu">메뉴</summary>
+      <div class="panel-in" id="menu-panel"></div>
     </details>
-    <a class="get" href="download.html">맥 앱 받기</a>
+    <label class="lang-pick"><select id="lang" aria-label="Language"></select></label>
+    <a class="get" href="download.html" data-i="nav.getMac">맥 앱 받기</a>
   </div>
 </header>
 
-<main class="wrap" id="top" lang="ko">
+<main class="wrap" id="top">
   <div class="hero">
-    <img class="icon" src="icon.png" alt="캔버스 노트 아이콘">
-    <h1>생각을 넓은 판 위에<br>펼쳐 놓는 노트</h1>
-    <p class="lead">메모 · 문서 · 사진 · PDF · 노트북 · 다이어리를 판 하나에 늘어놓고, 손으로 쓰고, 옮겨 놓고, 선으로 이어 보세요.</p>
+    <img class="icon" src="icon.png" alt="Canvas Note">
+    <h1 data-i="hero.h1"></h1>
+    <p class="lead" data-i="hero.lead"></p>
     <div class="actions">
-      <a class="get" href="download.html">맥 앱 받기 (무료)</a>
-      <span class="soon">아이패드 · 아이폰 — 앱스토어에 곧 나와요</span>
+      <a class="get" href="download.html" data-i="hero.cta"></a>
+      <span class="soon" data-i="hero.soon"></span>
     </div>
-    <div class="req">맥 앱: macOS 26 이상 · Apple 실리콘 · 인텔 맥</div>
+    <div class="req" data-i="hero.req"></div>
   </div>
 
   <div id="screens">
-    <div class="tabs" role="tablist" aria-label="앱 화면">
-      <button role="tab" aria-selected="true" data-src="img/board.jpg" data-cap="판 — 메모 · 문서 · 노트북 · 다이어리 · 폴더를 놓고 선으로 이어요">판</button>
-      <button role="tab" aria-selected="false" data-src="img/doc.jpg" data-cap="문서 — 할 일 · 목록 · 인용을 바로 써요" data-page>문서</button>
-      <button role="tab" aria-selected="false" data-src="img/notebook.jpg" data-cap="노트북 — 펜 · 형광펜 · 색연필로 손글씨" data-page>노트북</button>
-      <button role="tab" aria-selected="false" data-src="img/diary.jpg" data-cap="다이어리 — 연간 계획에 날짜를 표시해요" data-page>다이어리</button>
-    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
     <figure class="stage">
-      <img id="stage-img" src="img/board.jpg" width="1800" height="844" alt="캔버스 노트 맥 앱 화면">
-      <figcaption id="stage-cap">판 — 메모 · 문서 · 노트북 · 다이어리 · 폴더를 놓고 선으로 이어요</figcaption>
+      <img id="stage-img" src="img/board.jpg" width="1800" height="844" alt="">
+      <figcaption id="stage-cap"></figcaption>
     </figure>
   </div>
 
   <section class="block" id="uses">
-    <p class="eyebrow">쓰임새</p>
-    <h2 class="title">이럴 때 써요</h2>
-    <p class="sub">하나의 판에 필요한 것을 모두 모아 두고, 한눈에 보면서 정리해요.</p>
-    <div class="uses">
-      <div class="use"><div class="em">🧳</div><h3>여행 계획</h3><p>할 일 메모, 날짜별 일정 문서, 손그림 스케치, 다이어리 날짜 표시를 한 판에.</p></div>
-      <div class="use"><div class="em">📚</div><h3>수업 · 시험 공부</h3><p>과목마다 폴더, 강의 PDF에 필기, 녹음하며 필기, 암기 카드와 오늘 복습.</p></div>
-      <div class="use"><div class="em">🎤</div><h3>발표 준비</h3><p>판을 그대로 장면으로 나눠 발표하고, 아이폰으로 넘기며 발표자 메모를 봐요.</p></div>
-      <div class="use"><div class="em">💡</div><h3>기획 · 아이디어</h3><p>흩어진 생각을 카드로 놓고 잇고, 웹 링크로 공유하거나 함께 고쳐요.</p></div>
-    </div>
+    <p class="eyebrow" data-i="uses.eyebrow"></p>
+    <h2 class="title" data-i="uses.title"></h2>
+    <p class="sub" data-i="uses.sub"></p>
+    <div class="uses" id="uses-list"></div>
   </section>
 
-  <div class="feature" id="place">
-    <div class="copy">
-      <p class="eyebrow">놓기</p>
-      <h2>판 위에 놓고, 잇고, 묶어요</h2>
-      <p>모든 것은 카드예요. 드래그해서 원하는 자리에 두고, 관계는 선으로, 묶음은 폴더로.</p>
-      <div class="items">
-        <div class="item"><b>카드 배치</b><span>드래그로 옮기고 크기를 바꿔요</span></div>
-        <div class="item"><b>선으로 잇기</b><span>카드와 카드 사이를 이어요</span></div>
-        <div class="item"><b>폴더</b><span>폴더 안에 또 하나의 판</span></div>
-        <div class="item"><b>태그 · 찾기</b><span>#태그로 모으고 글을 찾아요</span></div>
-        <div class="item"><b>목록으로 보기</b><span>판의 카드를 목록으로 훑어요</span></div>
-        <div class="item"><b>템플릿 <i class="pro">Pro</i></b><span>회의록 · 독서 기록 · 프로젝트 계획 등</span></div>
-      </div>
-    </div>
-    <div class="media"><img src="img/board.jpg" loading="lazy" alt="판 위에 놓은 카드와 잇는 선"></div>
-  </div>
-
-  <div class="feature flip" id="write">
-    <div class="copy">
-      <p class="eyebrow">쓰기</p>
-      <h2>짧게도, 길게도, 손으로도</h2>
-      <p>떠오른 생각은 메모로, 정리할 글은 문서로, 그림과 필기는 노트북에.</p>
-      <div class="items">
-        <div class="item"><b>메모</b><span>첫 줄이 제목이 되는 짧은 카드</span></div>
-        <div class="item"><b>문서</b><span>제목 · 목록 · 표 · 할 일 · 사진, / 로 블록 넣기</span></div>
-        <div class="item"><b>카드 링크</b><span>[[제목]]으로 다른 카드에 이어요</span></div>
-        <div class="item"><b>손글씨</b><span>펜 · 형광펜 · 지우개 · 올가미</span></div>
-        <div class="item"><b>손글씨 → 글자</b><span>쓴 글씨를 글자로 바꿔요</span></div>
-        <div class="item"><b>녹음하며 필기</b><span>녹음과 글씨가 함께 남고, 글로 옮겨요</span></div>
-        <div class="item"><b>사진 · 링크 · PDF</b><span>카드로 붙이고 PDF에 필기해요</span></div>
-        <div class="item"><b>마크다운 가져오기</b><span>다른 앱에서 쓴 글을 가져와요</span></div>
-      </div>
-    </div>
-    <div class="media"><img src="img/doc.jpg" loading="lazy" alt="문서 편집 화면"><div style="height:14px"></div><img src="img/notebook.jpg" loading="lazy" alt="노트북 손글씨 화면"></div>
-  </div>
-
-  <div class="feature full" id="study">
-    <div class="copy">
-      <p class="eyebrow">공부</p>
-      <h2>외우고, 복습하고, 시간을 재요</h2>
-      <p>필기한 자리에서 바로 공부 도구로 바꿔 써요.</p>
-      <div class="items">
-        <div class="item"><b>가리개</b><span>필기 위를 가리고 떠올려 봐요</span></div>
-        <div class="item"><b>암기 카드 · 오답 카드</b><span>앞뒤 카드로 외우고 틀린 문제를 모아요</span></div>
-        <div class="item"><b>오늘 복습</b><span>오늘 다시 볼 카드를 모아 줘요</span></div>
-        <div class="item"><b>순공 시간 기록</b><span>오늘 · 이번 주 · 이번 달, 과목마다</span></div>
-        <div class="item"><b>시험 범위 진행판</b><span>어디까지 봤는지 한눈에</span></div>
-        <div class="item"><b>PDF 발췌</b><span>강의 PDF의 한 부분을 떼어 카드로</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="feature" id="plan">
-    <div class="copy">
-      <p class="eyebrow">계획</p>
-      <h2>날짜와 할 일을 판 옆에</h2>
-      <p>다이어리와 할 일, 캘린더 일정까지 같은 판에서 챙겨요.</p>
-      <div class="items">
-        <div class="item"><b>다이어리</b><span>연간 · 월간 계획을 쪽으로 넘기며 써요</span></div>
-        <div class="item"><b>할 일 모아 보기</b><span>문서 곳곳의 할 일을 한곳에서</span></div>
-        <div class="item"><b>캘린더 카드</b><span>이번 달 달력과 오늘 일정을 판에</span></div>
-        <div class="item"><b>위젯</b><span>홈 화면에서 최근 노트 · 새 소식</span></div>
-      </div>
-    </div>
-    <div class="media"><img src="img/diary.jpg" loading="lazy" alt="다이어리 연간 계획 화면"></div>
-  </div>
-
-  <div class="feature full" id="show">
-    <div class="copy">
-      <p class="eyebrow">보여 주기</p>
-      <h2>판 그대로 발표하고, 나눠요</h2>
-      <p>슬라이드를 따로 만들 필요 없이 판의 자리를 장면으로 정해 발표해요.</p>
-      <div class="items">
-        <div class="item"><b>발표 순서 정하기</b><span>판의 자리를 장면으로 골라 순서대로</span></div>
-        <div class="item"><b>아이폰 리모컨</b><span>지금 · 다음 장면, 지난 시간, 발표자 메모</span></div>
-        <div class="item"><b>열람 모드</b><span>고치지 않고 보기만 해요</span></div>
-        <div class="item"><b>웹 링크 <i class="pro">Pro</i></b><span>앱 없이 브라우저에서 보기, 비밀번호도</span></div>
-        <div class="item"><b>PDF · 그림으로 내보내기</b><span>판을 파일로 저장해 보내요</span></div>
-        <div class="item"><b>버전 기록</b><span>예전 모습으로 되돌려 봐요</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="feature full" id="connect">
-    <div class="copy">
-      <p class="eyebrow">함께 · 연결</p>
-      <h2>기기와 사람, 그리고 AI를 이어요</h2>
-      <p>같은 계정이면 맥 · 아이패드 · 아이폰이 맞춰지고, 다른 사람이나 AI와도 같은 판을 써요.</p>
-      <div class="items">
-        <div class="item"><b>계정 동기화</b><span>맥 · 아이패드 · 아이폰이 같은 판을</span></div>
-        <div class="item"><b>함께 쓰기 <i class="pro">Pro</i></b><span>다른 사람과 같은 캔버스를 고쳐요</span></div>
-        <div class="item"><b>AI 연결 <i class="pro">Pro</i></b><span>Claude · ChatGPT가 캔버스를 읽고 카드를 만들어요</span></div>
-        <div class="item"><b>클라우드 폴더 연결</b><span>아이클라우드 · 구글 드라이브 폴더를 판에</span></div>
-        <div class="item"><b>공유 캔버스 새 소식</b><span>함께 쓰는 판에서 바뀐 것을 위젯으로</span></div>
-        <div class="item"><b>언제든 끊기</b><span>AI 연결은 앱에서 언제든 해제해요</span></div>
-      </div>
-    </div>
-  </div>
+  <div class="feature" id="place"><div class="copy"></div><div class="media"><img src="img/board.jpg" loading="lazy" alt=""></div></div>
+  <div class="feature flip" id="write"><div class="copy"></div><div class="media"><img src="img/doc.jpg" loading="lazy" alt=""><div style="height:14px"></div><img src="img/notebook.jpg" loading="lazy" alt=""></div></div>
+  <div class="feature full" id="study"><div class="copy"></div></div>
+  <div class="feature" id="plan"><div class="copy"></div><div class="media"><img src="img/diary.jpg" loading="lazy" alt=""></div></div>
+  <div class="feature full" id="show"><div class="copy"></div></div>
+  <div class="feature full" id="connect"><div class="copy"></div></div>
 
   <section class="block" id="devices">
-    <p class="eyebrow">기기</p>
-    <h2 class="title">어디서 쓰나요</h2>
-    <p class="sub">한 계정으로 세 기기에서 이어서 써요.</p>
-    <div class="devices">
-      <div class="card"><h3>맥 <span class="tag">지금 받기</span></h3><p>판을 크게 펼쳐 정리하고 고쳐요. <a href="download.html">맥 앱 받기 →</a></p></div>
-      <div class="card"><h3>아이패드 <span class="tag">곧</span></h3><p>Apple Pencil로 손글씨를 쓰며 판을 만들고 고쳐요. 앱스토어에 곧 나와요.</p></div>
-      <div class="card"><h3>아이폰 <span class="tag">곧</span></h3><p>캔버스를 보고, 발표할 때 리모컨으로 써요. 고치는 것은 아이패드 · 맥에서 해요.</p></div>
-    </div>
+    <p class="eyebrow" data-i="devices.eyebrow"></p>
+    <h2 class="title" data-i="devices.title"></h2>
+    <p class="sub" data-i="devices.sub"></p>
+    <div class="devices" id="device-list"></div>
   </section>
 
   <section class="block" id="pricing">
-    <p class="eyebrow">가격</p>
-    <h2 class="title">무료로 시작하고, 필요할 때 Pro로</h2>
-    <p class="sub">처음 구독하면 14일 무료예요. 한 번 구독하면 같은 계정의 맥 · 아이패드 · 아이폰에서 모두 열려요.</p>
+    <p class="eyebrow" data-i="pricing.eyebrow"></p>
+    <h2 class="title" data-i="pricing.title"></h2>
+    <p class="sub" data-i="pricing.sub"></p>
     <div class="plans">
-      <div class="card plan">
-        <h3>무료</h3>
-        <div class="amt">₩0</div>
-        <ul>
-          <li>캔버스 · 노트북 · 다이어리 · 문서 · 폴더 하나씩</li>
-          <li>메모 · 손글씨 · 사진 · PDF · 녹음</li>
-          <li>계정 동기화</li>
-        </ul>
-      </div>
-      <div class="card plan pro-plan">
-        <h3>Pro</h3>
-        <div class="amt">₩4,900 <small>/ 한 달</small></div>
-        <div class="amt" style="font-size:20px">₩39,000 <small>/ 한 해 (넉 달 남짓 아낌)</small></div>
-        <ul>
-          <li>캔버스 · 노트북 · 다이어리 · 문서 · 폴더를 마음껏</li>
-          <li>함께 쓰기 · 웹 링크 공유</li>
-          <li>AI 연결(Claude · ChatGPT)</li>
-          <li>템플릿 전부</li>
-        </ul>
-      </div>
+      <div class="card plan"><h3 data-i="pricing.free"></h3><div class="amt">₩0</div><ul id="free-list"></ul></div>
+      <div class="card plan pro-plan"><h3>Pro</h3>
+        <div class="amt">₩4,900 <small data-i="pricing.month"></small></div>
+        <div class="amt" style="font-size:20px">₩39,000 <small data-i="pricing.year"></small></div>
+        <ul id="pro-list"></ul></div>
     </div>
   </section>
 
   <div class="cta">
-    <h2>지금 맥에서 시작해 보세요</h2>
-    <p>무료로 받아 바로 쓸 수 있어요.</p>
-    <div class="actions"><a class="get" href="download.html">맥 앱 받기 (무료)</a></div>
+    <h2 data-i="cta.title"></h2>
+    <p data-i="cta.sub"></p>
+    <div class="actions"><a class="get" href="download.html" data-i="hero.cta"></a></div>
   </div>
 </main>
 
-<section class="wrap en" id="en" lang="en">
-  <div class="hero">
-    <h1 style="font-size:clamp(26px, 4vw, 36px)">Canvas Note</h1>
-    <p class="lead">A note app where notes, documents, photos, PDFs, notebooks and diaries sit together on one big canvas. Write by hand, move things around, and connect your ideas.</p>
-    <div class="actions">
-      <a class="get" href="download.html">Download for Mac (free)</a>
-      <span class="soon">iPad · iPhone — coming soon to the App Store</span>
-    </div>
-  </div>
-
-  <div class="feature full">
-    <div class="copy">
-      <div class="items">
-        <div class="item"><b>Place</b><span>Drag cards anywhere, connect them with lines, nest boards in folders, tags and search, templates.</span></div>
-        <div class="item"><b>Write</b><span>Notes and documents (headings, lists, tables, to-dos, photos), card links, handwriting with pen, highlighter and lasso, handwriting to text, recording while taking notes.</span></div>
-        <div class="item"><b>Study</b><span>Cover-ups, flashcards and mistake cards, today’s review, study-time log, exam progress board.</span></div>
-        <div class="item"><b>Plan</b><span>Diaries with yearly and monthly pages, all to-dos in one place, calendar cards, Home Screen widgets.</span></div>
-        <div class="item"><b>Present</b><span>Turn spots on the canvas into scenes and present; use your iPhone as a remote with next scene, time and speaker notes. Export to PDF or image, version history.</span></div>
-        <div class="item"><b>Connect</b><span>Sync across Mac, iPad and iPhone; collaborate, share web links and connect Claude or ChatGPT with Pro; link iCloud or Google Drive folders.</span></div>
-      </div>
-    </div>
-  </div>
-
-  <section class="block">
-    <div class="devices">
-      <div class="card"><h3>Mac <span class="tag">Available</span></h3><p>Lay out and edit your canvases. <a href="download.html">Download →</a></p></div>
-      <div class="card"><h3>iPad <span class="tag">Soon</span></h3><p>Create and edit with Apple Pencil. Coming soon to the App Store.</p></div>
-      <div class="card"><h3>iPhone <span class="tag">Soon</span></h3><p>View canvases and use it as a presentation remote; editing happens on iPad and Mac.</p></div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="plans">
-      <div class="card plan"><h3>Free</h3><div class="amt">₩0</div><ul><li>One each of canvases, notebooks, diaries, documents and folders</li><li>Account sync</li></ul></div>
-      <div class="card plan pro-plan"><h3>Pro</h3><div class="amt">₩4,900 <small>/ month</small></div><div class="amt" style="font-size:20px">₩39,000 <small>/ year</small></div>
-        <ul><li>No limits</li><li>Collaboration and web link sharing</li><li>AI connection (Claude, ChatGPT)</li><li>Every template</li></ul></div>
-    </div>
-    <p class="note">First-time subscribers get a 14-day free trial. One subscription unlocks Pro on Mac, iPad and iPhone with the same account.</p>
-  </section>
-</section>
-
 <footer class="wrap">
-  <a href="download.html">맥 앱 받기 · Mac</a> · <a href="privacy.html">개인정보 처리방침 · Privacy</a> · 문의 · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>
+  <a href="download.html" data-i="footer.download"></a> · <a href="privacy.html" data-i="footer.privacy"></a> · <span data-i="footer.contact"></span> <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>
   © 버터필름 · Butter Film
 </footer>
 
-<script>
-  // 화면 탭 — 누르면 맥 앱 화면을 바꿔 보여 준다
-  const img = document.getElementById("stage-img"), cap = document.getElementById("stage-cap");
-  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
-    img.src = b.dataset.src; img.classList.toggle("page", "page" in b.dataset); cap.textContent = b.dataset.cap;
-  }));
-  // 휴대폰 메뉴 — 고르면 닫는다
-  document.querySelectorAll(".menu-m a").forEach(a => a.addEventListener("click", () => a.closest("details").open = false));
-</script>
+<script src="i18n.js?v=1"></script>
+<script src="home.js?v=1"></script>
 </body>
 </html>

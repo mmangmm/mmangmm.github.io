@@ -13,43 +13,130 @@
   .card { width:100%; max-width:480px; background:var(--note); border-radius:8px; padding:32px 30px 28px; box-shadow:0 3px 14px rgba(0,0,0,.06); border:1px solid rgba(38,38,38,.06); }
   h1 { font-size:24px; margin:0 0 10px; }
   p { margin:0 0 12px; }
-  .en { margin-top:22px; padding-top:18px; border-top:1px solid rgba(38,38,38,.12); color:rgba(38,38,38,.75); font-size:15px; }
-  .en h1 { font-size:18px; margin-bottom:6px; }
   .open { display:inline-block; margin:6px 0 4px; padding:10px 20px; border-radius:999px; background:#6b625a; color:#fff; text-decoration:none; font-weight:600; }
   .muted { color:var(--faint); font-size:14px; }
   a { color:#8A5A2B; }
   [hidden] { display:none !important; }
+  .js [data-lang]:not(.on) { display:none !important; }
+  .langbar { display:flex; justify-content:flex-end; margin-bottom:8px; }
+  .lang-pick { position:relative; display:inline-flex; align-items:center; }
+  .lang-pick select { appearance:none; -webkit-appearance:none; font:inherit; font-size:14px; color:#262626; background:#fdfbf7;
+    border:1px solid rgba(38,38,38,.12); border-radius:8px; padding:5px 26px 5px 10px; cursor:pointer; }
+  .lang-pick::after { content:""; position:absolute; right:10px; top:50%; width:6px; height:6px; margin-top:-5px;
+    border-right:1.5px solid rgba(38,38,38,.5); border-bottom:1.5px solid rgba(38,38,38,.5); transform:rotate(45deg); pointer-events:none; }
 </style>
+<script>document.documentElement.classList.add("js")</script>
+
 </head>
 <body>
 <main class="card">
-  <section id="ok">
-    <h1>Pro를 시작했어요</h1>
-    <p>구독해 주셔서 고마워요. 캔버스 노트로 돌아가면 몇 초 안에 Pro가 열려요. 같은 계정으로 로그인한 아이패드 · 아이폰에서도 함께 열려요.</p>
-    <a class="open" href="canvasnote://">캔버스 노트 열기</a>
-    <p class="muted">Pro가 바로 보이지 않으면 앱의 Pro 화면에서 “구입 복원”을 눌러 주세요. 영수증은 결제한 이메일로 가요.</p>
-    <div class="en">
-      <h1>You’re on Pro</h1>
-      <p>Thanks for subscribing. Go back to Canvas Note and Pro unlocks within a few seconds, on every iPad and iPhone signed in to the same account too. If it doesn’t show, tap “Restore” on the Pro screen. Your receipt is sent to the email you paid with.</p>
+<div class="langbar"><label class="lang-pick"><select id="lang" aria-label="Language"></select></label></div>
+  <section lang="ko" data-lang="ko" data-title="캔버스 노트 Pro — 고마워요">
+    <div class="ok">
+      <h1>Pro를 시작했어요</h1>
+      <p>구독해 주셔서 고마워요. 캔버스 노트로 돌아가면 몇 초 안에 Pro가 열려요. 같은 계정으로 로그인한 아이패드 · 아이폰에서도 함께 열려요.</p>
+      <a class="open" href="canvasnote://">캔버스 노트 열기</a>
+      <p class="muted">Pro가 바로 보이지 않으면 앱의 Pro 화면에서 “구입 복원”을 눌러 주세요. 영수증은 결제한 이메일로 가요.</p>
     </div>
+    <div class="fail" hidden>
+      <h1>결제가 끝나지 않았어요</h1>
+      <p>요금이 나가지 않았어요. 캔버스 노트로 돌아가 Pro 화면에서 다시 해 주세요.</p>
+      <a class="open" href="canvasnote://">캔버스 노트 열기</a>
+    </div>
+    <p class="muted" style="margin-top:20px">문의 <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">개인정보 처리방침</a></p>
   </section>
-  <section id="fail" hidden>
-    <h1>결제가 끝나지 않았어요</h1>
-    <p>요금이 나가지 않았어요. 캔버스 노트로 돌아가 Pro 화면에서 다시 해 주세요.</p>
-    <a class="open" href="canvasnote://">캔버스 노트 열기</a>
-    <div class="en">
+  <section lang="en" data-lang="en" data-title="Canvas Note Pro — Thank you">
+    <div class="ok">
+      <h1>You’re on Pro</h1>
+      <p>Thanks for subscribing. Go back to Canvas Note and Pro unlocks within a few seconds, on every iPad and iPhone signed in to the same account too.</p>
+      <a class="open" href="canvasnote://">Open Canvas Note</a>
+      <p class="muted">If Pro doesn’t show, tap “Restore” on the app’s Pro screen. Your receipt is sent to the email you paid with.</p>
+    </div>
+    <div class="fail" hidden>
       <h1>Payment didn’t go through</h1>
       <p>You weren’t charged. Go back to Canvas Note and try again from the Pro screen.</p>
+      <a class="open" href="canvasnote://">Open Canvas Note</a>
     </div>
+    <p class="muted" style="margin-top:20px">Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">Privacy</a></p>
   </section>
-  <p class="muted" style="margin-top:20px">문의 · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">개인정보 · Privacy</a></p>
+  <section lang="ja" data-lang="ja" data-title="Canvas Note Pro — ありがとうございます">
+    <div class="ok">
+      <h1>Proが始まりました</h1>
+      <p>ご登録ありがとうございます。Canvas Noteに戻ると、数秒でProが使えるようになります。同じアカウントでサインインしたiPad・iPhoneでも使えます。</p>
+      <a class="open" href="canvasnote://">Canvas Noteを開く</a>
+      <p class="muted">Proがすぐに表示されない場合は、アプリのPro画面で「購入を復元」を押してください。領収書はお支払いに使ったメールアドレスに届きます。</p>
+    </div>
+    <div class="fail" hidden>
+      <h1>お支払いが完了しませんでした</h1>
+      <p>料金は請求されていません。Canvas Noteに戻り、Pro画面からもう一度お試しください。</p>
+      <a class="open" href="canvasnote://">Canvas Noteを開く</a>
+    </div>
+    <p class="muted" style="margin-top:20px">お問い合わせ <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">プライバシーポリシー</a></p>
+  </section>
+  <section lang="es" data-lang="es" data-title="Canvas Note Pro — Gracias">
+    <div class="ok">
+      <h1>Ya tienes Pro</h1>
+      <p>Gracias por suscribirte. Vuelve a Canvas Note y Pro se activará en unos segundos, también en el iPad y el iPhone con la misma cuenta.</p>
+      <a class="open" href="canvasnote://">Abrir Canvas Note</a>
+      <p class="muted">Si Pro no aparece, toca «Restaurar» en la pantalla Pro de la app. El recibo se envía al correo con el que pagaste.</p>
+    </div>
+    <div class="fail" hidden>
+      <h1>El pago no se completó</h1>
+      <p>No se te ha cobrado nada. Vuelve a Canvas Note e inténtalo de nuevo desde la pantalla Pro.</p>
+      <a class="open" href="canvasnote://">Abrir Canvas Note</a>
+    </div>
+    <p class="muted" style="margin-top:20px">Contacto <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">Privacidad</a></p>
+  </section>
+  <section lang="de" data-lang="de" data-title="Canvas Note Pro — Danke">
+    <div class="ok">
+      <h1>Du hast jetzt Pro</h1>
+      <p>Danke für dein Abo. Kehr zu Canvas Note zurück – Pro wird in wenigen Sekunden freigeschaltet, auch auf iPad und iPhone mit demselben Konto.</p>
+      <a class="open" href="canvasnote://">Canvas Note öffnen</a>
+      <p class="muted">Falls Pro nicht erscheint, tippe im Pro-Bildschirm der App auf „Wiederherstellen“. Die Quittung geht an die E-Mail-Adresse, mit der du bezahlt hast.</p>
+    </div>
+    <div class="fail" hidden>
+      <h1>Die Zahlung wurde nicht abgeschlossen</h1>
+      <p>Es wurde nichts abgebucht. Kehr zu Canvas Note zurück und versuche es im Pro-Bildschirm erneut.</p>
+      <a class="open" href="canvasnote://">Canvas Note öffnen</a>
+    </div>
+    <p class="muted" style="margin-top:20px">Kontakt <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">Datenschutz</a></p>
+  </section>
+  <section lang="fr" data-lang="fr" data-title="Canvas Note Pro — Merci">
+    <div class="ok">
+      <h1>Vous êtes passé à Pro</h1>
+      <p>Merci pour votre abonnement. Revenez dans Canvas Note : Pro s’active en quelques secondes, ainsi que sur l’iPad et l’iPhone connectés au même compte.</p>
+      <a class="open" href="canvasnote://">Ouvrir Canvas Note</a>
+      <p class="muted">Si Pro n’apparaît pas, touchez « Restaurer » dans l’écran Pro de l’app. Le reçu est envoyé à l’adresse e-mail utilisée pour le paiement.</p>
+    </div>
+    <div class="fail" hidden>
+      <h1>Le paiement n’a pas abouti</h1>
+      <p>Aucun montant n’a été débité. Revenez dans Canvas Note et réessayez depuis l’écran Pro.</p>
+      <a class="open" href="canvasnote://">Ouvrir Canvas Note</a>
+    </div>
+    <p class="muted" style="margin-top:20px">Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">Confidentialité</a></p>
+  </section>
+  <section lang="it" data-lang="it" data-title="Canvas Note Pro — Grazie">
+    <div class="ok">
+      <h1>Ora hai Pro</h1>
+      <p>Grazie per l’abbonamento. Torna su Canvas Note e Pro si sblocca in pochi secondi, anche su iPad e iPhone con lo stesso account.</p>
+      <a class="open" href="canvasnote://">Apri Canvas Note</a>
+      <p class="muted">Se Pro non compare, tocca «Ripristina» nella schermata Pro dell’app. La ricevuta arriva all’e-mail con cui hai pagato.</p>
+    </div>
+    <div class="fail" hidden>
+      <h1>Il pagamento non è andato a buon fine</h1>
+      <p>Non ti è stato addebitato nulla. Torna su Canvas Note e riprova dalla schermata Pro.</p>
+      <a class="open" href="canvasnote://">Apri Canvas Note</a>
+    </div>
+    <p class="muted" style="margin-top:20px">Contatti <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">Privacy</a></p>
+  </section>
 </main>
+<script src="lang.js?v=1"></script>
 <script>
   // 결제 창이 붙여 주는 status(active · succeeded · failed · cancelled …)로 문구를 고른다
   const status = new URLSearchParams(location.search).get("status");
   if (status && /fail|cancel/i.test(status)) {
-    document.getElementById("ok").hidden = true;
-    document.getElementById("fail").hidden = false;
+    document.querySelectorAll(".ok").forEach(n => { n.hidden = true; });
+    document.querySelectorAll(".fail").forEach(n => { n.hidden = false; });
   }
 </script>
 </body>

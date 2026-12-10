@@ -28,14 +28,23 @@
   .price div { flex:1; min-width:150px; border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:#fff; }
   .price b { display:block; font-size:20px; color:var(--ink); }
   .price span { font-size:14px; color:var(--faint); }
-  .en { margin-top:56px; padding-top:40px; border-top:1px solid var(--line); }
   footer { margin-top:40px; text-align:center; font-size:14px; color:var(--faint); }
   a { color:#8A5A2B; }
+  .js [data-lang]:not(.on) { display:none !important; }
+  .langbar { display:flex; justify-content:flex-end; margin-bottom:8px; }
+  .lang-pick { position:relative; display:inline-flex; align-items:center; }
+  .lang-pick select { appearance:none; -webkit-appearance:none; font:inherit; font-size:14px; color:#262626; background:#fdfbf7;
+    border:1px solid rgba(38,38,38,.12); border-radius:8px; padding:5px 26px 5px 10px; cursor:pointer; }
+  .lang-pick::after { content:""; position:absolute; right:10px; top:50%; width:6px; height:6px; margin-top:-5px;
+    border-right:1.5px solid rgba(38,38,38,.5); border-bottom:1.5px solid rgba(38,38,38,.5); transform:rotate(45deg); pointer-events:none; }
 </style>
+<script>document.documentElement.classList.add("js")</script>
+
 </head>
 <body>
 <main>
-<section lang="ko">
+<div class="langbar"><label class="lang-pick"><select id="lang" aria-label="Language"></select></label></div>
+<section lang="ko" data-lang="ko" data-title="캔버스 노트 맥 앱 받기">
   <div class="hero">
     <img src="icon.png" alt="캔버스 노트 아이콘">
     <h1>캔버스 노트 · 맥</h1>
@@ -43,7 +52,6 @@
     <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">맥 앱 받기 (무료)</a>
     <div class="req">macOS 26 이상 · Apple 실리콘 · 인텔 맥 · Apple 공증을 받은 앱</div>
   </div>
-
   <div class="card">
     <h2>설치</h2>
     <ol>
@@ -53,7 +61,6 @@
     </ol>
     <p style="margin-top:8px">새 버전이 나오면 앱이 알려 줘요. 이 페이지에서 다시 받아 덮어쓰면 캔버스는 그대로 남아요.</p>
   </div>
-
   <div class="card">
     <h2>무료와 Pro</h2>
     <p>무료로 캔버스 · 노트 · 다이어리 · 문서 · 폴더를 하나씩 쓸 수 있어요. Pro는 개수 제한 없이, 다른 사람과 함께 쓰기와 AI 연결(Claude · ChatGPT)까지 열려요.</p>
@@ -63,11 +70,12 @@
     </div>
     <p>처음 구독하면 14일 무료로 써 볼 수 있어요. 맥에서 산 구독은 같은 계정의 아이패드 · 아이폰에서도 함께 열려요. 해지는 앱의 Pro 화면 › 구독 관리에서 언제든 할 수 있어요.</p>
   </div>
+  <footer><a href="./">캔버스 노트 소개</a> · <a href="privacy.html">개인정보 처리방침</a> · 문의 <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
 </section>
-
-<section class="en" lang="en">
-  <div class="hero" style="margin-bottom:24px">
-    <h1 style="font-size:26px">Canvas Note for Mac</h1>
+<section lang="en" data-lang="en" data-title="Canvas Note for Mac">
+  <div class="hero">
+    <img src="icon.png" alt="Canvas Note icon">
+    <h1>Canvas Note for Mac</h1>
     <p>A note app where notes, documents, photos, PDFs, notebooks and diaries sit together on one big canvas. Sign in with the same account and it stays in sync with your iPad and iPhone.</p>
     <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">Download for Mac (free)</a>
     <div class="req">macOS 26 or later · Apple silicon and Intel · Notarized by Apple</div>
@@ -86,16 +94,153 @@
     <p>Free gives you one each of canvases, notebooks, diaries, documents and folders. Pro removes the limits and adds sharing with others and the AI connection (Claude, ChatGPT).</p>
     <div class="price">
       <div><b>₩4,900</b><span>per month</span></div>
-      <div><b>₩39,000</b><span>per year</span></div>
+      <div><b>₩39,000</b><span>per year (about 4 months free)</span></div>
     </div>
     <p>First-time subscribers get a 14-day free trial. A subscription bought on the Mac also unlocks Pro on your iPad and iPhone with the same account. Cancel any time from Manage Subscription on the app’s Pro screen.</p>
   </div>
+  <footer><a href="./">About Canvas Note</a> · <a href="privacy.html">Privacy</a> · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
 </section>
-
-<footer>
-  <a href="privacy.html">개인정보 처리방침 · Privacy</a> · 문의 · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>
-  © 버터필름 · Butter Film
-</footer>
+<section lang="ja" data-lang="ja" data-title="Canvas Note for Mac">
+  <div class="hero">
+    <img src="icon.png" alt="Canvas Noteのアイコン">
+    <h1>Canvas Note · Mac</h1>
+    <p>メモ・書類・写真・PDF・ノートブック・ダイアリーを広いキャンバスに並べて、考えを整理するノートアプリです。同じアカウントでサインインすると、iPad・iPhoneとすぐに同期されます。</p>
+    <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">Macアプリを入手(無料)</a>
+    <div class="req">macOS 26以降・Appleシリコン・Intel Mac・Appleの公証済み</div>
+  </div>
+  <div class="card">
+    <h2>インストール</h2>
+    <ol>
+      <li>ダウンロードした<b>CanvasNote.dmg</b>を開きます。</li>
+      <li>Canvas Noteのアイコンを<b>アプリケーション</b>フォルダにドラッグします。</li>
+      <li>アプリケーションからCanvas Noteを開きます。</li>
+    </ol>
+    <p style="margin-top:8px">新しいバージョンが出るとアプリがお知らせします。このページから再ダウンロードして置き換えても、キャンバスはそのまま残ります。</p>
+  </div>
+  <div class="card">
+    <h2>無料とPro</h2>
+    <p>無料ではキャンバス・ノートブック・ダイアリー・書類・フォルダを1つずつ使えます。Proでは数の制限がなくなり、ほかの人との共同編集とAI連携(Claude・ChatGPT)も使えます。</p>
+    <div class="price">
+      <div><b>₩4,900</b><span>月額</span></div>
+      <div><b>₩39,000</b><span>年額(約4か月分お得)</span></div>
+    </div>
+    <p>初めての登録は14日間無料でお試しいただけます。Macで購入した登録は、同じアカウントのiPad・iPhoneでも使えます。解約はアプリのPro画面 › サブスクリプションの管理からいつでもできます。</p>
+  </div>
+  <footer><a href="./">Canvas Noteの紹介</a> · <a href="privacy.html">プライバシーポリシー</a> · お問い合わせ <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
+</section>
+<section lang="es" data-lang="es" data-title="Canvas Note para Mac">
+  <div class="hero">
+    <img src="icon.png" alt="Icono de Canvas Note">
+    <h1>Canvas Note para Mac</h1>
+    <p>Una app de notas que reúne notas, documentos, fotos, PDF, cuadernos y agendas en un gran lienzo para ordenar tus ideas. Inicia sesión con la misma cuenta y se sincroniza al instante con tu iPad y tu iPhone.</p>
+    <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">Descargar para Mac (gratis)</a>
+    <div class="req">macOS 26 o posterior · Apple silicon e Intel · Notarizada por Apple</div>
+  </div>
+  <div class="card">
+    <h2>Instalación</h2>
+    <ol>
+      <li>Abre <b>CanvasNote.dmg</b>.</li>
+      <li>Arrastra Canvas Note a la carpeta <b>Aplicaciones</b>.</li>
+      <li>Abre Canvas Note desde Aplicaciones.</li>
+    </ol>
+    <p style="margin-top:8px">La app te avisa cuando hay una versión nueva. Descárgala aquí de nuevo y reemplaza la app; tus lienzos se conservan.</p>
+  </div>
+  <div class="card">
+    <h2>Gratis y Pro</h2>
+    <p>La versión gratuita incluye un lienzo, un cuaderno, una agenda, un documento y una carpeta. Pro quita los límites y añade la colaboración con otras personas y la conexión con IA (Claude, ChatGPT).</p>
+    <div class="price">
+      <div><b>₩4,900</b><span>al mes</span></div>
+      <div><b>₩39,000</b><span>al año (unos 4 meses gratis)</span></div>
+    </div>
+    <p>La primera suscripción incluye 14 días de prueba gratis. Una suscripción comprada en el Mac también activa Pro en tu iPad y tu iPhone con la misma cuenta. Cancela cuando quieras desde Gestionar suscripción en la pantalla Pro de la app.</p>
+  </div>
+  <footer><a href="./">Acerca de Canvas Note</a> · <a href="privacy.html">Privacidad</a> · Contacto <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
+</section>
+<section lang="de" data-lang="de" data-title="Canvas Note für Mac">
+  <div class="hero">
+    <img src="icon.png" alt="Canvas Note-Symbol">
+    <h1>Canvas Note für Mac</h1>
+    <p>Eine Notiz-App, in der Notizen, Dokumente, Fotos, PDFs, Notizbücher und Tagebücher zusammen auf einer großen Leinwand liegen. Melde dich mit demselben Konto an, und alles ist sofort mit iPad und iPhone synchron.</p>
+    <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">Für Mac laden (kostenlos)</a>
+    <div class="req">macOS 26 oder neuer · Apple Silicon und Intel · Von Apple notarisiert</div>
+  </div>
+  <div class="card">
+    <h2>Installation</h2>
+    <ol>
+      <li>Öffne <b>CanvasNote.dmg</b>.</li>
+      <li>Zieh Canvas Note in den Ordner <b>Programme</b>.</li>
+      <li>Öffne Canvas Note aus dem Ordner Programme.</li>
+    </ol>
+    <p style="margin-top:8px">Die App meldet sich, wenn es eine neue Version gibt. Lade sie hier erneut und ersetze die App – deine Leinwände bleiben erhalten.</p>
+  </div>
+  <div class="card">
+    <h2>Kostenlos und Pro</h2>
+    <p>Kostenlos bekommst du je eine Leinwand, ein Notizbuch, ein Tagebuch, ein Dokument und einen Ordner. Pro hebt die Grenzen auf und bringt die Zusammenarbeit mit anderen und die KI-Verbindung (Claude, ChatGPT).</p>
+    <div class="price">
+      <div><b>₩4,900</b><span>pro Monat</span></div>
+      <div><b>₩39,000</b><span>pro Jahr (rund 4 Monate gespart)</span></div>
+    </div>
+    <p>Beim ersten Abo kannst du 14 Tage kostenlos testen. Ein auf dem Mac gekauftes Abo schaltet Pro auch auf iPad und iPhone mit demselben Konto frei. Kündigen kannst du jederzeit unter „Abo verwalten“ im Pro-Bildschirm der App.</p>
+  </div>
+  <footer><a href="./">Über Canvas Note</a> · <a href="privacy.html">Datenschutz</a> · Kontakt <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
+</section>
+<section lang="fr" data-lang="fr" data-title="Canvas Note pour Mac">
+  <div class="hero">
+    <img src="icon.png" alt="Icône de Canvas Note">
+    <h1>Canvas Note pour Mac</h1>
+    <p>Une app de notes où notes, documents, photos, PDF, carnets et agendas se retrouvent sur une grande toile. Connectez-vous avec le même compte et tout se synchronise aussitôt avec votre iPad et votre iPhone.</p>
+    <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">Télécharger pour Mac (gratuit)</a>
+    <div class="req">macOS 26 ou ultérieur · Apple silicon et Intel · Notarisée par Apple</div>
+  </div>
+  <div class="card">
+    <h2>Installation</h2>
+    <ol>
+      <li>Ouvrez <b>CanvasNote.dmg</b>.</li>
+      <li>Faites glisser Canvas Note dans le dossier <b>Applications</b>.</li>
+      <li>Ouvrez Canvas Note depuis Applications.</li>
+    </ol>
+    <p style="margin-top:8px">L’app vous prévient quand une nouvelle version sort. Téléchargez-la de nouveau ici et remplacez l’app ; vos toiles sont conservées.</p>
+  </div>
+  <div class="card">
+    <h2>Gratuit et Pro</h2>
+    <p>La version gratuite offre une toile, un carnet, un agenda, un document et un dossier. Pro supprime les limites et ajoute la collaboration et la connexion IA (Claude, ChatGPT).</p>
+    <div class="price">
+      <div><b>₩4,900</b><span>par mois</span></div>
+      <div><b>₩39,000</b><span>par an (environ 4 mois offerts)</span></div>
+    </div>
+    <p>Le premier abonnement inclut 14 jours d’essai gratuit. Un abonnement acheté sur Mac débloque aussi Pro sur votre iPad et votre iPhone avec le même compte. Résiliez quand vous voulez depuis Gérer l’abonnement dans l’écran Pro de l’app.</p>
+  </div>
+  <footer><a href="./">À propos de Canvas Note</a> · <a href="privacy.html">Confidentialité</a> · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
+</section>
+<section lang="it" data-lang="it" data-title="Canvas Note per Mac">
+  <div class="hero">
+    <img src="icon.png" alt="Icona di Canvas Note">
+    <h1>Canvas Note per Mac</h1>
+    <p>Un’app di appunti in cui note, documenti, foto, PDF, quaderni e agende stanno insieme su una grande tela. Accedi con lo stesso account e tutto si sincronizza subito con iPad e iPhone.</p>
+    <a class="get" href="https://github.com/mmangmm/canvasnote/releases/latest/download/CanvasNote.dmg">Scarica per Mac (gratis)</a>
+    <div class="req">macOS 26 o successivo · Apple silicon e Intel · Notarizzata da Apple</div>
+  </div>
+  <div class="card">
+    <h2>Installazione</h2>
+    <ol>
+      <li>Apri <b>CanvasNote.dmg</b>.</li>
+      <li>Trascina Canvas Note nella cartella <b>Applicazioni</b>.</li>
+      <li>Apri Canvas Note da Applicazioni.</li>
+    </ol>
+    <p style="margin-top:8px">L’app ti avvisa quando esce una nuova versione. Scaricala di nuovo da qui e sostituisci l’app: le tue tele restano.</p>
+  </div>
+  <div class="card">
+    <h2>Gratis e Pro</h2>
+    <p>Gratis hai una tela, un quaderno, un’agenda, un documento e una cartella. Pro toglie i limiti e aggiunge la collaborazione e la connessione IA (Claude, ChatGPT).</p>
+    <div class="price">
+      <div><b>₩4,900</b><span>al mese</span></div>
+      <div><b>₩39,000</b><span>all’anno (circa 4 mesi gratis)</span></div>
+    </div>
+    <p>Il primo abbonamento include 14 giorni di prova gratuita. Un abbonamento acquistato su Mac sblocca Pro anche su iPad e iPhone con lo stesso account. Disdici quando vuoi da Gestisci abbonamento nella schermata Pro dell’app.</p>
+  </div>
+  <footer><a href="./">Informazioni su Canvas Note</a> · <a href="privacy.html">Privacy</a> · Contatti <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a><br>© 버터필름 · Butter Film</footer>
+</section>
 </main>
+<script src="lang.js?v=1"></script>
 </body>
 </html>

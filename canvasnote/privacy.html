@@ -17,13 +17,21 @@
   .muted { color: #8A8178; font-size: 14px; }
   section.lang + section.lang { margin-top: 56px; padding-top: 40px; border-top: 1px solid #E2DBD0; }
   ul { padding-left: 20px; }
+  .js [data-lang]:not(.on) { display:none !important; }
+  section.lang + section.lang { margin-top:0; padding-top:0; border-top:0; }
+  .lang-pick { position:relative; display:inline-flex; align-items:center; margin-left:auto; }
+  .lang-pick select { appearance:none; -webkit-appearance:none; font:inherit; font-size:14px; color:#2B2723; background:#fdfbf7;
+    border:1px solid #E2DBD0; border-radius:8px; padding:5px 26px 5px 10px; cursor:pointer; }
+  .lang-pick::after { content:""; position:absolute; right:10px; top:50%; width:6px; height:6px; margin-top:-5px;
+    border-right:1.5px solid #8A8178; border-bottom:1.5px solid #8A8178; transform:rotate(45deg); pointer-events:none; }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <main>
-<header><b>캔버스 노트 · Canvas Note</b><nav><a href="#ko">한국어</a><a href="#en">English</a></nav></header>
+<header><b>캔버스 노트 · Canvas Note</b><label class="lang-pick"><select id="lang" aria-label="Language"></select></label></header>
 
-<section class="lang" id="ko" lang="ko">
+<section class="lang" id="ko" lang="ko" data-lang="ko" data-title="캔버스 노트 — 개인정보 처리방침">
 <h1>개인정보 처리방침</h1>
 <p class="muted">시행일 2026년 12월 10일 · 운영 버터필름 · 문의 <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
 <p>캔버스 노트(이하 “앱”)는 아이패드 · 아이폰 · 맥에서 쓰는 노트 앱입니다. 로그인하지 않으면 모든 내용은 기기 안에만 저장됩니다. 로그인하면 기기끼리 맞추고 함께 쓰기 위해 아래 정보를 우리 서버에 저장합니다.</p>
@@ -74,7 +82,7 @@
 <p>궁금한 점이나 열람 · 정정 · 삭제 요청은 <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>으로 보내 주세요. 이 방침을 바꾸면 이 페이지에 시행일과 함께 알립니다. 만 14세 미만은 보호자 동의 없이 계정을 만들 수 없습니다.</p>
 </section>
 
-<section class="lang" id="en" lang="en">
+<section class="lang" id="en" lang="en" data-lang="en" data-title="Canvas Note — Privacy Policy">
 <h1>Privacy Policy</h1>
 <p class="muted">Effective December 10, 2026 · Operated by Butter Film (버터필름) · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
 <p>Canvas Note (“the app”) is a note app for iPad, iPhone and Mac. If you don’t sign in, everything stays on your device. If you sign in, we store the information below on our server so your devices stay in sync and you can work with others.</p>
@@ -124,6 +132,262 @@
 <h2>10. Contact and changes</h2>
 <p>For questions or requests to access, correct or delete your information, email <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>. If this policy changes, we will post it here with a new effective date. Children under 14 may not create an account without a parent’s consent.</p>
 </section>
+
+<section class="lang" id="ja" lang="ja" data-lang="ja" data-title="Canvas Note — プライバシーポリシー">
+<h1>プライバシーポリシー</h1>
+<p class="muted">施行日 2026年12月10日 · 運営 Butter Film(버터필름) · お問い合わせ <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
+<p>Canvas Note(以下「本アプリ」)は、iPad・iPhone・Macで使うノートアプリです。サインインしない場合、すべての内容はデバイス内にのみ保存されます。サインインすると、デバイス間の同期と共同編集のため、以下の情報を当社のサーバーに保存します。</p>
+
+<h2>1. アカウント</h2>
+<p>サインインにはメールアドレスのみを使います。メールで届くサインインリンクを押すとアカウントが作成されます。パスワードは受け取りません。アカウント情報はSupabase(ソウル リージョン)に保存します。</p>
+
+<h2>2. 同期する内容</h2>
+<p>サインインしている場合、作成したキャンバス・カード・メモ・書類・フォルダ・ノートブック・ダイアリー・PDFとその上のペンの筆跡、貼り付けた写真・録音・ファイル(1つ50MBまで)をサーバーにアップロードし、ほかのデバイスと同期します。</p>
+<ul>
+<li>手書きの文字はデバイス内で文字として認識し(Apple Vision)、検索とAI連携のためにその文字も一緒にアップロードします。</li>
+<li>表示中のキャンバスの縮小画像をアップロードします。AI連携でキャンバスの様子を見せるときに使います。</li>
+<li>これらの内容は、あなたのアカウントとあなたが共有した人だけが読めるよう、サーバーで制限しています。</li>
+</ul>
+
+<h2>3. 共有とWebリンク</h2>
+<p>共同編集に招待した人は、共有したキャンバスやフォルダを閲覧または編集できます(閲覧のみか編集可かはあなたが決めます)。Webリンクをオンにすると、アドレスを知っている人は誰でもそのキャンバスをブラウザで見られます。パスワードを設定でき、いつでもオフにできます。Webリンクは閲覧回数だけを数え、閲覧した人の情報は集めません。</p>
+
+<h2>4. AI連携(Pro)</h2>
+<p>AI連携をオンにしてClaude・ChatGPTなどのAIサービスを接続すると、そのサービスはあなたのアカウントのキャンバスを読み、カードを作成・編集できます。接続はアプリで作成した接続コードでのみ行われ、アプリのAI連携画面からいつでも解除できます。AIサービスに渡った内容には、その会社のプライバシーポリシーが適用されます。</p>
+
+<h2>5. サブスクリプションと支払い(Pro)</h2>
+<ul>
+<li><b>iPad・iPhone:</b>支払いはAppleが処理します。当社はサブスクリプションの商品・状態・終了日とAppleの取引番号のみを受け取り、アカウントに記録します。カード情報は受け取りません。</li>
+<li><b>Mac(Webサイトからダウンロードした版):</b>支払いは販売代行会社Dodo Paymentsが処理します。決済画面にメールアドレスを渡し、当社はサブスクリプション番号・商品・状態・終了日のみを受け取って記録します。カード情報はDodo Paymentsのみが扱います(<a href="https://dodopayments.com/privacy-policy">Dodo Paymentsのプライバシーポリシー</a>)。</li>
+</ul>
+
+<h2>6. デバイスの権限</h2>
+<p>以下の権限は、その機能を使うときにのみ求めます。許可しなくても、それ以外の機能はそのまま使えます。</p>
+<ul>
+<li><b>マイク:</b>録音カードやダイアリーに添える音声を録音します。</li>
+<li><b>写真ライブラリ(追加のみ):</b>作成した画像や動画を保存します。ライブラリのほかの写真は読みません。</li>
+<li><b>カレンダー・リマインダー:</b>ダイアリーに書いた予定やToDoをカレンダー・リマインダーに移し、ダイアリーに予定を表示します。この情報はデバイス内でのみ使い、サーバーにはアップロードしません。</li>
+<li><b>ローカルネットワーク:</b>発表のとき、同じWi-Fiにあるスマートフォンをリモコンとして接続します。</li>
+<li><b>Googleドライブ(接続した場合):</b>選んだフォルダのファイル一覧を見て、ダウンロードするだけです(drive.readonly)。ドライブのファイルを変更・削除することはありません。アクセスキーはデバイスのキーチェーンにのみ保存します。</li>
+</ul>
+
+<h2>7. 行わないこと</h2>
+<p>広告、分析ツール、トラッキングは使いません。個人情報を販売せず、上に記載した先以外には渡しません。サーバー運営会社の一般的なアクセス記録(日時・IPアドレスなど)は、その会社のポリシーに従って一時的に残ることがあります。</p>
+
+<h2>8. 国外への移転</h2>
+<p>該当する機能を使う場合、以下の会社に情報が渡ることがあります:Apple(App Storeでの支払い)、Dodo Payments(Macでの支払い、メールアドレス・支払い情報)、Google(ドライブ連携)、あなたが接続したAIサービス(AI連携で読み取った内容)。各社のポリシーに従い、その会社のサーバー(主に米国)で処理されます。</p>
+
+<h2>9. 保管と削除</h2>
+<p>情報はアカウントがある間保管します。キャンバスを削除すると、サーバー上のそのキャンバスとファイルも削除します。アカウントを削除すると、アカウントとすべてのキャンバス・ファイル・共有・AI連携・サブスクリプションの記録を削除します。アカウントの削除は、アプリのメニュー › 계정 · 동기화(アカウント・同期) › 계정 지우기(アカウントを削除)から行うか、登録したメールアドレスから<a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>にご依頼ください。Webサイトで購入したMacのサブスクリプションは一緒に解約されます。App Storeのサブスクリプションはアカウントを削除しても自動では解約されないため、Appleの設定で解約してください。</p>
+
+<h2>10. お問い合わせと変更</h2>
+<p>ご質問や、閲覧・訂正・削除のご依頼は<a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>までお送りください。このポリシーを変更する場合は、施行日とともにこのページでお知らせします。14歳未満の方は、保護者の同意なしにアカウントを作成できません。</p>
+</section>
+
+<section class="lang" id="es" lang="es" data-lang="es" data-title="Canvas Note — Política de privacidad">
+<h1>Política de privacidad</h1>
+<p class="muted">En vigor desde el 10 de diciembre de 2026 · Gestionada por Butter Film (버터필름) · Contacto <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
+<p>Canvas Note («la app») es una app de notas para iPad, iPhone y Mac. Si no inicias sesión, todo se queda en tu dispositivo. Si inicias sesión, guardamos la información siguiente en nuestro servidor para que tus dispositivos estén sincronizados y puedas trabajar con otras personas.</p>
+
+<h2>1. Cuenta</h2>
+<p>Para iniciar sesión solo usamos tu dirección de correo. La cuenta se crea cuando tocas el enlace de inicio de sesión que te enviamos por correo. Nunca pedimos una contraseña. Los datos de la cuenta se guardan en Supabase (región de Seúl).</p>
+
+<h2>2. Qué sincronizamos</h2>
+<p>Con la sesión iniciada, se suben los lienzos, tarjetas, notas, documentos, carpetas, cuadernos, agendas y PDF que creas, los trazos de pluma sobre ellos y las fotos, grabaciones y archivos que adjuntas (hasta 50 MB cada uno), para que lleguen a tus otros dispositivos.</p>
+<ul>
+<li>La escritura a mano se reconoce como texto en tu dispositivo (Apple Vision), y ese texto también se sube para la búsqueda y la conexión con IA.</li>
+<li>Se sube una imagen pequeña del lienzo que estás viendo, que se usa para mostrar el lienzo en la conexión con IA.</li>
+<li>El servidor solo permite leer este contenido a tu cuenta y a las personas con quienes lo compartes.</li>
+</ul>
+
+<h2>3. Compartir y enlaces web</h2>
+<p>Las personas que invitas pueden ver o editar el lienzo o la carpeta que compartes (tú eliges solo ver o editar). Si activas un enlace web, cualquiera que tenga la dirección puede ver ese lienzo en un navegador. Puedes añadir una contraseña y desactivar el enlace en cualquier momento. Los enlaces web solo cuentan las visitas; no recogemos nada sobre quien lo ve.</p>
+
+<h2>4. Conexión con IA (Pro)</h2>
+<p>Si activas la conexión con IA y conectas un servicio como Claude o ChatGPT, ese servicio puede leer los lienzos de tu cuenta y crear o editar tarjetas. La conexión solo se hace con un código que creas en la app, y puedes desconectarla en cualquier momento desde la pantalla de conexión con IA de la app. El contenido que pasa a un servicio de IA queda sujeto a la política de privacidad de esa empresa.</p>
+
+<h2>5. Suscripciones y pagos (Pro)</h2>
+<ul>
+<li><b>iPad e iPhone:</b> Apple gestiona el pago. Solo recibimos el producto, el estado, la fecha de vencimiento y el identificador de transacción de Apple, y los registramos en tu cuenta. Nunca recibimos los datos de la tarjeta.</li>
+<li><b>Mac (descargada desde nuestra web):</b> el pago lo gestiona nuestro revendedor oficial (merchant of record), Dodo Payments. Pasamos tu correo al proceso de pago y solo recibimos el identificador de suscripción, el producto, el estado y la fecha de vencimiento. Solo Dodo Payments maneja los datos de la tarjeta (<a href="https://dodopayments.com/privacy-policy">política de privacidad de Dodo Payments</a>).</li>
+</ul>
+
+<h2>6. Permisos del dispositivo</h2>
+<p>La app solo los pide cuando usas la función correspondiente, y todo lo demás funciona si los rechazas.</p>
+<ul>
+<li><b>Micrófono:</b> para grabar sonido en tarjetas de grabación y páginas de la agenda.</li>
+<li><b>Fotos (solo añadir):</b> para guardar las imágenes y vídeos que creas. La app no lee tus otras fotos.</li>
+<li><b>Calendarios y Recordatorios:</b> para pasar a Calendario y Recordatorios las fechas y tareas escritas en la agenda, y para mostrar tus eventos en la agenda. Esto se queda en tu dispositivo y nunca se sube.</li>
+<li><b>Red local:</b> para conectar como mando un teléfono que esté en la misma red Wi-Fi al presentar.</li>
+<li><b>Google Drive (si lo conectas):</b> para ver y descargar los archivos de las carpetas que eliges (drive.readonly). La app nunca cambia ni borra archivos de Drive. El token de acceso solo se guarda en el llavero de tu dispositivo.</li>
+</ul>
+
+<h2>7. Lo que no hacemos</h2>
+<p>Sin anuncios, sin herramientas de análisis, sin seguimiento. No vendemos tu información ni la compartimos con nadie fuera de los indicados aquí. Los registros de acceso habituales del proveedor de alojamiento (hora, dirección IP, etc.) pueden conservarse brevemente según su propia política.</p>
+
+<h2>8. Transferencias internacionales</h2>
+<p>Cuando usas la función correspondiente, la información puede llegar a: Apple (pago en el App Store), Dodo Payments (pago en Mac: correo y datos de pago), Google (conexión con Drive) y el servicio de IA que conectes (el contenido que lee a través de la conexión con IA). Lo procesan en sus propios servidores, sobre todo en Estados Unidos, según sus propias políticas.</p>
+
+<h2>9. Conservación y eliminación</h2>
+<p>Conservamos tu información mientras exista tu cuenta. Al eliminar un lienzo se borran del servidor ese lienzo y sus archivos. Al eliminar tu cuenta se borran la cuenta y todos los lienzos, archivos, elementos compartidos, conexiones con IA y registros de suscripción. Puedes eliminar tu cuenta en la app desde Menú › 계정 · 동기화 (Cuenta y sincronización) › 계정 지우기 (Eliminar cuenta), o escribiendo a <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> desde la dirección de tu cuenta. Una suscripción de Mac comprada en nuestra web se cancela automáticamente. Eliminar la cuenta no cancela una suscripción del App Store; cancélala en los ajustes de Apple.</p>
+
+<h2>10. Contacto y cambios</h2>
+<p>Para preguntas o solicitudes de acceso, rectificación o eliminación de tu información, escribe a <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>. Si esta política cambia, lo publicaremos aquí con una nueva fecha de entrada en vigor. Los menores de 14 años no pueden crear una cuenta sin el consentimiento de sus padres o tutores.</p>
+</section>
+
+<section class="lang" id="de" lang="de" data-lang="de" data-title="Canvas Note — Datenschutzerklärung">
+<h1>Datenschutzerklärung</h1>
+<p class="muted">Gültig ab 10. Dezember 2026 · Betrieben von Butter Film (버터필름) · Kontakt <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
+<p>Canvas Note („die App“) ist eine Notiz-App für iPad, iPhone und Mac. Wenn du dich nicht anmeldest, bleibt alles auf deinem Gerät. Wenn du dich anmeldest, speichern wir die unten genannten Informationen auf unserem Server, damit deine Geräte synchron bleiben und du mit anderen zusammenarbeiten kannst.</p>
+
+<h2>1. Konto</h2>
+<p>Für die Anmeldung verwenden wir nur deine E-Mail-Adresse. Dein Konto wird erstellt, wenn du auf den Anmeldelink tippst, den wir dir per E-Mail schicken. Wir fragen nie nach einem Passwort. Kontodaten werden bei Supabase (Region Seoul) gespeichert.</p>
+
+<h2>2. Was wir synchronisieren</h2>
+<p>Wenn du angemeldet bist, werden die Leinwände, Karten, Notizen, Dokumente, Ordner, Notizbücher, Tagebücher und PDFs, die du erstellst, die Stiftstriche darauf sowie angehängte Fotos, Aufnahmen und Dateien (je bis zu 50 MB) hochgeladen, damit deine anderen Geräte sie erhalten.</p>
+<ul>
+<li>Handschrift wird auf deinem Gerät als Text erkannt (Apple Vision), und dieser Text wird für die Suche und die KI-Verbindung ebenfalls hochgeladen.</li>
+<li>Ein kleines Bild der Leinwand, die du gerade ansiehst, wird hochgeladen, um die Leinwand in der KI-Verbindung zu zeigen.</li>
+<li>Der Server erlaubt nur deinem Konto und den Personen, mit denen du teilst, diese Inhalte zu lesen.</li>
+</ul>
+
+<h2>3. Teilen und Weblinks</h2>
+<p>Personen, die du einlädst, können die geteilte Leinwand oder den geteilten Ordner ansehen oder bearbeiten (du wählst „nur ansehen“ oder „bearbeiten“). Wenn du einen Weblink einschaltest, kann jeder mit der Adresse diese Leinwand im Browser ansehen. Du kannst ein Passwort festlegen und den Link jederzeit ausschalten. Weblinks zählen nur Aufrufe; über Betrachter sammeln wir nichts.</p>
+
+<h2>4. KI-Verbindung (Pro)</h2>
+<p>Wenn du die KI-Verbindung einschaltest und einen KI-Dienst wie Claude oder ChatGPT verbindest, kann dieser Dienst die Leinwände in deinem Konto lesen und Karten erstellen oder bearbeiten. Verbindungen entstehen nur mit einem Code, den du in der App erstellst, und du kannst sie jederzeit im Bildschirm „KI-Verbindung“ der App trennen. Für Inhalte, die an einen KI-Dienst gehen, gilt die Datenschutzerklärung des jeweiligen Unternehmens.</p>
+
+<h2>5. Abos und Zahlung (Pro)</h2>
+<ul>
+<li><b>iPad und iPhone:</b> Die Zahlung wickelt Apple ab. Wir erhalten nur Produkt, Status, Ablaufdatum und Apple-Transaktions-ID und speichern sie in deinem Konto. Kartendaten erhalten wir nie.</li>
+<li><b>Mac (von unserer Website geladen):</b> Die Zahlung wickelt unser Händler (Merchant of Record) Dodo Payments ab. Wir übergeben deine E-Mail-Adresse an den Bezahlvorgang und erhalten nur Abo-ID, Produkt, Status und Ablaufdatum. Kartendaten verarbeitet nur Dodo Payments (<a href="https://dodopayments.com/privacy-policy">Datenschutzerklärung von Dodo Payments</a>).</li>
+</ul>
+
+<h2>6. Geräteberechtigungen</h2>
+<p>Die App fragt nur danach, wenn du die jeweilige Funktion nutzt, und alles andere funktioniert auch, wenn du ablehnst.</p>
+<ul>
+<li><b>Mikrofon:</b> um Ton für Aufnahmekarten und Tagebuchseiten aufzunehmen.</li>
+<li><b>Fotomediathek (nur hinzufügen):</b> um Bilder und Videos zu sichern, die du erstellst. Die App liest deine anderen Fotos nicht.</li>
+<li><b>Kalender und Erinnerungen:</b> um im Tagebuch notierte Termine und Aufgaben in Kalender und Erinnerungen zu übertragen und deine Termine im Tagebuch zu zeigen. Diese Daten bleiben auf deinem Gerät und werden nie hochgeladen.</li>
+<li><b>Lokales Netzwerk:</b> um beim Präsentieren ein Telefon im selben WLAN als Fernbedienung zu verbinden.</li>
+<li><b>Google Drive (wenn du es verbindest):</b> um Dateien in Ordnern, die du auswählst, aufzulisten und herunterzuladen (drive.readonly). Die App ändert oder löscht nie Dateien in Drive. Das Zugriffstoken wird nur im Schlüsselbund deines Geräts gespeichert.</li>
+</ul>
+
+<h2>7. Was wir nicht tun</h2>
+<p>Keine Werbung, keine Analysetools, kein Tracking. Wir verkaufen deine Daten nicht und geben sie an niemanden außer den hier genannten weiter. Die üblichen Zugriffsprotokolle des Hosting-Anbieters (Zeit, IP-Adresse usw.) können nach dessen eigener Richtlinie kurz gespeichert werden.</p>
+
+<h2>8. Internationale Übermittlungen</h2>
+<p>Wenn du die betreffende Funktion nutzt, können Informationen an folgende Unternehmen gehen: Apple (Zahlung im App Store), Dodo Payments (Zahlung auf dem Mac: E-Mail und Zahlungsdaten), Google (Drive-Verbindung) und den KI-Dienst, den du verbindest (Inhalte, die er über die KI-Verbindung liest). Sie verarbeiten diese auf ihren eigenen Servern, meist in den USA, nach ihren eigenen Richtlinien.</p>
+
+<h2>9. Aufbewahrung und Löschung</h2>
+<p>Wir bewahren deine Informationen auf, solange dein Konto besteht. Wenn du eine Leinwand löschst, werden sie und ihre Dateien vom Server gelöscht. Wenn du dein Konto löschst, werden das Konto und alle Leinwände, Dateien, Freigaben, KI-Verbindungen und Abo-Daten gelöscht. Du kannst dein Konto in der App unter Menü › 계정 · 동기화 (Konto &amp; Synchronisierung) › 계정 지우기 (Konto löschen) löschen oder per E-Mail von der Adresse deines Kontos an <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>. Ein auf unserer Website gekauftes Mac-Abo wird automatisch gekündigt. Das Löschen des Kontos kündigt kein App-Store-Abo; kündige es in deinen Apple-Einstellungen.</p>
+
+<h2>10. Kontakt und Änderungen</h2>
+<p>Bei Fragen oder Anträgen auf Auskunft, Berichtigung oder Löschung deiner Daten schreib an <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>. Wenn sich diese Erklärung ändert, veröffentlichen wir sie hier mit neuem Gültigkeitsdatum. Kinder unter 14 Jahren dürfen ohne Zustimmung eines Elternteils kein Konto erstellen.</p>
+</section>
+
+<section class="lang" id="fr" lang="fr" data-lang="fr" data-title="Canvas Note — Politique de confidentialité">
+<h1>Politique de confidentialité</h1>
+<p class="muted">En vigueur le 10 décembre 2026 · Éditée par Butter Film (버터필름) · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
+<p>Canvas Note (« l’app ») est une app de notes pour iPad, iPhone et Mac. Si vous ne vous connectez pas, tout reste sur votre appareil. Si vous vous connectez, nous enregistrons les informations ci-dessous sur notre serveur pour synchroniser vos appareils et vous permettre de travailler à plusieurs.</p>
+
+<h2>1. Compte</h2>
+<p>La connexion n’utilise que votre adresse e-mail. Votre compte est créé lorsque vous touchez le lien de connexion que nous vous envoyons par e-mail. Nous ne demandons jamais de mot de passe. Les données du compte sont stockées chez Supabase (région de Séoul).</p>
+
+<h2>2. Ce que nous synchronisons</h2>
+<p>Lorsque vous êtes connecté, les toiles, cartes, notes, documents, dossiers, carnets, agendas et PDF que vous créez, les traits de stylo qui s’y trouvent ainsi que les photos, enregistrements et fichiers joints (jusqu’à 50 Mo chacun) sont envoyés sur le serveur pour être disponibles sur vos autres appareils.</p>
+<ul>
+<li>L’écriture manuscrite est reconnue en texte sur votre appareil (Apple Vision), et ce texte est également envoyé pour la recherche et la connexion IA.</li>
+<li>Une petite image de la toile que vous consultez est envoyée ; elle sert à montrer la toile dans la connexion IA.</li>
+<li>Le serveur ne permet qu’à votre compte et aux personnes avec qui vous partagez de lire ce contenu.</li>
+</ul>
+
+<h2>3. Partage et liens web</h2>
+<p>Les personnes que vous invitez peuvent consulter ou modifier la toile ou le dossier partagé (vous choisissez lecture seule ou modification). Si vous activez un lien web, toute personne disposant de l’adresse peut voir cette toile dans un navigateur. Vous pouvez ajouter un mot de passe et désactiver le lien à tout moment. Les liens web ne comptent que les vues ; nous ne collectons rien sur les visiteurs.</p>
+
+<h2>4. Connexion IA (Pro)</h2>
+<p>Si vous activez la connexion IA et connectez un service comme Claude ou ChatGPT, ce service peut lire les toiles de votre compte et créer ou modifier des cartes. La connexion se fait uniquement avec un code que vous créez dans l’app, et vous pouvez la couper à tout moment depuis l’écran Connexion IA de l’app. Le contenu transmis à un service d’IA relève de la politique de confidentialité de l’entreprise concernée.</p>
+
+<h2>5. Abonnements et paiement (Pro)</h2>
+<ul>
+<li><b>iPad et iPhone :</b> le paiement est géré par Apple. Nous recevons uniquement le produit, le statut, la date d’expiration et l’identifiant de transaction Apple, que nous enregistrons sur votre compte. Nous ne recevons jamais les données de carte.</li>
+<li><b>Mac (téléchargé sur notre site) :</b> le paiement est géré par notre revendeur officiel (merchant of record), Dodo Payments. Nous transmettons votre adresse e-mail au paiement et recevons uniquement l’identifiant d’abonnement, le produit, le statut et la date d’expiration. Seul Dodo Payments traite les données de carte (<a href="https://dodopayments.com/privacy-policy">politique de confidentialité de Dodo Payments</a>).</li>
+</ul>
+
+<h2>6. Autorisations de l’appareil</h2>
+<p>L’app ne les demande que lorsque vous utilisez la fonction concernée, et tout le reste fonctionne si vous refusez.</p>
+<ul>
+<li><b>Micro :</b> pour enregistrer le son des cartes d’enregistrement et des pages d’agenda.</li>
+<li><b>Photothèque (ajout uniquement) :</b> pour enregistrer les images et vidéos que vous créez. L’app ne lit pas vos autres photos.</li>
+<li><b>Calendriers et Rappels :</b> pour transférer vers Calendrier et Rappels les dates et tâches notées dans l’agenda, et afficher vos événements dans l’agenda. Ces données restent sur votre appareil et ne sont jamais envoyées.</li>
+<li><b>Réseau local :</b> pour connecter comme télécommande un téléphone sur le même Wi-Fi pendant une présentation.</li>
+<li><b>Google Drive (si vous le connectez) :</b> pour lister et télécharger les fichiers des dossiers que vous choisissez (drive.readonly). L’app ne modifie ni ne supprime jamais de fichiers Drive. Le jeton d’accès est stocké uniquement dans le trousseau de votre appareil.</li>
+</ul>
+
+<h2>7. Ce que nous ne faisons pas</h2>
+<p>Pas de publicité, pas d’outils d’analyse, pas de pistage. Nous ne vendons pas vos informations et ne les partageons avec personne d’autre que ceux indiqués ici. Les journaux d’accès habituels de l’hébergeur (heure, adresse IP, etc.) peuvent être conservés brièvement selon sa propre politique.</p>
+
+<h2>8. Transferts internationaux</h2>
+<p>Lorsque vous utilisez la fonction concernée, des informations peuvent être transmises à : Apple (paiement App Store), Dodo Payments (paiement sur Mac : e-mail et données de paiement), Google (connexion Drive) et le service d’IA que vous connectez (contenu lu via la connexion IA). Elles sont traitées sur leurs propres serveurs, principalement aux États-Unis, selon leurs propres politiques.</p>
+
+<h2>9. Conservation et suppression</h2>
+<p>Nous conservons vos informations tant que votre compte existe. Supprimer une toile la supprime du serveur avec ses fichiers. Supprimer votre compte supprime le compte et toutes les toiles, fichiers, partages, connexions IA et données d’abonnement. Vous pouvez supprimer votre compte dans l’app via Menu › 계정 · 동기화 (Compte et synchronisation) › 계정 지우기 (Supprimer le compte), ou en écrivant à <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> depuis l’adresse de votre compte. Un abonnement Mac acheté sur notre site est résilié automatiquement. Supprimer votre compte ne résilie pas un abonnement App Store ; résiliez-le dans vos réglages Apple.</p>
+
+<h2>10. Contact et modifications</h2>
+<p>Pour toute question ou demande d’accès, de rectification ou de suppression de vos informations, écrivez à <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>. Si cette politique change, nous la publierons ici avec une nouvelle date d’entrée en vigueur. Les enfants de moins de 14 ans ne peuvent pas créer de compte sans le consentement d’un parent.</p>
+</section>
+
+<section class="lang" id="it" lang="it" data-lang="it" data-title="Canvas Note — Informativa sulla privacy">
+<h1>Informativa sulla privacy</h1>
+<p class="muted">In vigore dal 10 dicembre 2026 · Gestita da Butter Film (버터필름) · Contatti <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></p>
+<p>Canvas Note («l’app») è un’app di appunti per iPad, iPhone e Mac. Se non accedi, tutto resta sul tuo dispositivo. Se accedi, salviamo sul nostro server le informazioni indicate qui sotto per sincronizzare i tuoi dispositivi e permetterti di lavorare con altre persone.</p>
+
+<h2>1. Account</h2>
+<p>Per l’accesso usiamo solo il tuo indirizzo e-mail. L’account viene creato quando tocchi il link di accesso che ti inviamo via e-mail. Non chiediamo mai una password. I dati dell’account sono conservati su Supabase (regione di Seul).</p>
+
+<h2>2. Cosa sincronizziamo</h2>
+<p>Quando hai effettuato l’accesso, le tele, schede, note, documenti, cartelle, quaderni, agende e PDF che crei, i tratti di penna su di essi e le foto, registrazioni e file che alleghi (fino a 50 MB ciascuno) vengono caricati sul server per arrivare agli altri tuoi dispositivi.</p>
+<ul>
+<li>La scrittura a mano viene riconosciuta come testo sul dispositivo (Apple Vision) e anche quel testo viene caricato, per la ricerca e la connessione IA.</li>
+<li>Viene caricata una piccola immagine della tela che stai guardando, usata per mostrare la tela nella connessione IA.</li>
+<li>Il server consente di leggere questi contenuti solo al tuo account e alle persone con cui li condividi.</li>
+</ul>
+
+<h2>3. Condivisione e link web</h2>
+<p>Le persone che inviti possono vedere o modificare la tela o la cartella condivisa (scegli tu solo lettura o modifica). Se attivi un link web, chiunque abbia l’indirizzo può vedere quella tela in un browser. Puoi aggiungere una password e disattivare il link in qualsiasi momento. I link web contano solo le visualizzazioni; non raccogliamo nulla su chi li apre.</p>
+
+<h2>4. Connessione IA (Pro)</h2>
+<p>Se attivi la connessione IA e colleghi un servizio come Claude o ChatGPT, quel servizio può leggere le tele del tuo account e creare o modificare schede. Il collegamento avviene solo con un codice che crei nell’app, e puoi scollegarlo in qualsiasi momento dalla schermata Connessione IA dell’app. I contenuti passati a un servizio di IA sono soggetti all’informativa sulla privacy di quell’azienda.</p>
+
+<h2>5. Abbonamenti e pagamenti (Pro)</h2>
+<ul>
+<li><b>iPad e iPhone:</b> il pagamento è gestito da Apple. Riceviamo solo prodotto, stato, data di scadenza e ID della transazione Apple, che registriamo nel tuo account. Non riceviamo mai i dati della carta.</li>
+<li><b>Mac (scaricata dal nostro sito):</b> il pagamento è gestito dal nostro rivenditore ufficiale (merchant of record), Dodo Payments. Passiamo il tuo indirizzo e-mail al pagamento e riceviamo solo ID dell’abbonamento, prodotto, stato e data di scadenza. Solo Dodo Payments tratta i dati della carta (<a href="https://dodopayments.com/privacy-policy">informativa sulla privacy di Dodo Payments</a>).</li>
+</ul>
+
+<h2>6. Autorizzazioni del dispositivo</h2>
+<p>L’app le chiede solo quando usi la funzione relativa, e tutto il resto funziona anche se rifiuti.</p>
+<ul>
+<li><b>Microfono:</b> per registrare l’audio delle schede di registrazione e delle pagine dell’agenda.</li>
+<li><b>Libreria foto (solo aggiunta):</b> per salvare le immagini e i video che crei. L’app non legge le altre foto.</li>
+<li><b>Calendari e Promemoria:</b> per spostare in Calendario e Promemoria le date e le attività scritte nell’agenda e mostrare i tuoi eventi nell’agenda. Questi dati restano sul dispositivo e non vengono mai caricati.</li>
+<li><b>Rete locale:</b> per collegare come telecomando un telefono sulla stessa rete Wi-Fi durante una presentazione.</li>
+<li><b>Google Drive (se lo colleghi):</b> per elencare e scaricare i file delle cartelle che scegli (drive.readonly). L’app non modifica né elimina mai file di Drive. Il token di accesso è salvato solo nel portachiavi del dispositivo.</li>
+</ul>
+
+<h2>7. Cosa non facciamo</h2>
+<p>Niente pubblicità, niente strumenti di analisi, niente tracciamento. Non vendiamo le tue informazioni e non le condividiamo con nessuno oltre a quanto indicato qui. I normali log di accesso del fornitore di hosting (ora, indirizzo IP, ecc.) possono essere conservati per breve tempo secondo la sua politica.</p>
+
+<h2>8. Trasferimenti internazionali</h2>
+<p>Quando usi la funzione relativa, le informazioni possono essere trasmesse a: Apple (pagamento su App Store), Dodo Payments (pagamento su Mac: e-mail e dati di pagamento), Google (collegamento a Drive) e il servizio di IA che colleghi (contenuti letti tramite la connessione IA). Sono trattate sui loro server, per lo più negli Stati Uniti, secondo le rispettive politiche.</p>
+
+<h2>9. Conservazione ed eliminazione</h2>
+<p>Conserviamo le tue informazioni finché esiste il tuo account. Eliminando una tela, la tela e i suoi file vengono eliminati dal server. Eliminando l’account, vengono eliminati l’account e tutte le tele, i file, le condivisioni, le connessioni IA e i dati di abbonamento. Puoi eliminare l’account nell’app da Menu › 계정 · 동기화 (Account e sincronizzazione) › 계정 지우기 (Elimina account), oppure scrivendo a <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> dall’indirizzo del tuo account. Un abbonamento Mac acquistato sul nostro sito viene disdetto automaticamente. L’eliminazione dell’account non disdice un abbonamento App Store: disdicilo nelle impostazioni Apple.</p>
+
+<h2>10. Contatti e modifiche</h2>
+<p>Per domande o richieste di accesso, rettifica o cancellazione delle tue informazioni, scrivi a <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a>. Se questa informativa cambia, la pubblicheremo qui con una nuova data di entrata in vigore. I minori di 14 anni non possono creare un account senza il consenso di un genitore.</p>
+</section>
 </main>
+<script src="lang.js?v=1"></script>
 </body>
 </html>

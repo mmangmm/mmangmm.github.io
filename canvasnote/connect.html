@@ -24,45 +24,136 @@
   .cancel { background:none; color:var(--faint); font-weight:500; margin-top:6px; }
   .error { color:var(--accent); font-size:14px; margin-top:12px; min-height:1.2em; }
   .scope { font-size:13px; color:var(--faint); line-height:1.6; margin-top:20px; border-top:1px solid var(--line); padding-top:16px; }
+  .langbar { display:flex; justify-content:flex-end; margin:-12px -8px 8px 0; }
+  .lang-pick { position:relative; display:inline-flex; align-items:center; }
+  .lang-pick select { appearance:none; -webkit-appearance:none; font:inherit; font-size:13px; color:var(--ink); background:#fff;
+    border:1px solid var(--line); border-radius:8px; padding:4px 24px 4px 9px; cursor:pointer; width:auto; }
+  .lang-pick::after { content:""; position:absolute; right:9px; top:50%; width:6px; height:6px; margin-top:-5px;
+    border-right:1.5px solid var(--faint); border-bottom:1.5px solid var(--faint); transform:rotate(45deg); pointer-events:none; }
 </style>
 </head>
 <body>
 <main>
-  <h1>캔버스 노트에 연결</h1>
+  <div class="langbar"><label class="lang-pick"><select id="lang" aria-label="Language"></select></label></div>
+  <h1 data-t="h1">캔버스 노트에 연결</h1>
   <p class="who" id="who"></p>
   <ol>
-    <li>아이패드의 <b>캔버스 노트</b>를 여세요.</li>
-    <li><b>… 메뉴 → AI 연결 → 연결 코드 받기</b>를 누르세요.</li>
-    <li>나온 8자 코드를 아래에 넣으세요.</li>
+    <li data-t="s1"></li>
+    <li data-t="s2"></li>
+    <li data-t="s3"></li>
   </ol>
   <form id="form">
-    <label for="code">연결 코드</label>
+    <label for="code" data-t="label">연결 코드</label>
     <input id="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-EFGH" required>
-    <button id="go" type="submit">연결하기</button>
-    <button class="cancel" id="cancel" type="button">연결하지 않기</button>
+    <button id="go" type="submit" data-t="go">연결하기</button>
+    <button class="cancel" id="cancel" type="button" data-t="cancel">연결하지 않기</button>
     <div class="error" id="error"></div>
   </form>
-  <p class="scope">연결하면 이 AI가 내 캔버스 · 카드 · 문서를 읽고, 카드를 만들고 고치고 지울 수 있어요(지운 카드는 되살릴 수 있어요).
-    캔버스 노트 앱의 AI 연결 화면에서 언제든 끊을 수 있어요.</p>
+  <p class="scope" data-t="scope"></p>
 </main>
 <script>
+// 화면 문구 — 언어는 ?lang= → 캔버스 노트 홈페이지에서 고른 언어(cn-lang) → 브라우저 언어 → 영어.
+// s1~s3의 <b>는 앱 안 이름(앱 화면이 한국어라 한국어 이름을 괄호로 함께 적음).
+const T = {
+  ko: { name: "한국어", title: "캔버스 노트에 AI 연결", h1: "캔버스 노트에 연결",
+    s1: "<b>캔버스 노트</b> 앱을 여세요.", s2: "<b>… 메뉴 → AI 연결 → 연결 코드 받기</b>를 누르세요.", s3: "나온 8자 코드를 아래에 넣으세요.",
+    label: "연결 코드", go: "연결하기", cancel: "연결하지 않기", done: "연결됐어요 — 돌아가는 중…", fail: "연결하지 못했어요",
+    scope: "연결하면 이 AI가 내 캔버스 · 카드 · 문서를 읽고, 카드를 만들고 고치고 지울 수 있어요(지운 카드는 되살릴 수 있어요). 캔버스 노트 앱의 AI 연결 화면에서 언제든 끊을 수 있어요.",
+    noinfo: "연결 정보가 없어요. Claude · ChatGPT의 커넥터 화면에서 다시 연결해 주세요.", aiapp: "AI 앱",
+    who: (n, h) => [b(n), "이(가) 캔버스 노트에 연결하려고 해요.", br(), "연결이 끝나면 ", b(h), "(으)로 돌아가요."],
+    err: {} },
+  en: { name: "English", title: "Connect AI to Canvas Note", h1: "Connect to Canvas Note",
+    s1: "Open the <b>Canvas Note</b> app.", s2: "Tap <b>… menu → AI 연결 (AI connection) → 연결 코드 받기 (Get code)</b>.", s3: "Enter the 8-character code below.",
+    label: "Connection code", go: "Connect", cancel: "Don’t connect", done: "Connected — taking you back…", fail: "Couldn’t connect",
+    scope: "Once connected, this AI can read your canvases, cards and documents, and create, edit and delete cards (deleted cards can be restored). You can disconnect any time on the AI connection screen in the Canvas Note app.",
+    noinfo: "Connection details are missing. Start again from the connectors screen in Claude or ChatGPT.", aiapp: "An AI app",
+    who: (n, h) => [b(n), " wants to connect to Canvas Note.", br(), "When it’s done you’ll go back to ", b(h), "."],
+    err: { short: "Connection details are incomplete. Start again from your AI app.", len: "The connection code has 8 characters.", bad: "The code is wrong or has expired. Get a new code in the app.",
+      account: "Couldn’t find the account.", login: "Couldn’t sign you in." } },
+  ja: { name: "日本語", title: "Canvas NoteにAIを接続", h1: "Canvas Noteに接続",
+    s1: "<b>Canvas Note</b>アプリを開きます。", s2: "<b>… メニュー → AI 연결(AI連携)→ 연결 코드 받기(コードを取得)</b>を押します。", s3: "表示された8文字のコードを下に入力します。",
+    label: "接続コード", go: "接続する", cancel: "接続しない", done: "接続しました — 戻っています…", fail: "接続できませんでした",
+    scope: "接続すると、このAIはあなたのキャンバス・カード・書類を読み、カードの作成・編集・削除ができるようになります(削除したカードは復元できます)。Canvas NoteアプリのAI連携画面からいつでも解除できます。",
+    noinfo: "接続情報がありません。ClaudeやChatGPTのコネクタ画面からもう一度接続してください。", aiapp: "AIアプリ",
+    who: (n, h) => [b(n), "がCanvas Noteに接続しようとしています。", br(), "接続が終わると", b(h), "に戻ります。"],
+    err: { short: "接続情報が足りません。AIアプリからもう一度接続してください。", len: "接続コードは8文字です。", bad: "コードが正しくないか、期限が切れています。アプリで新しいコードを取得してください。",
+      account: "アカウントが見つかりませんでした。", login: "サインインできませんでした。" } },
+  es: { name: "Español", title: "Conectar una IA a Canvas Note", h1: "Conectar con Canvas Note",
+    s1: "Abre la app <b>Canvas Note</b>.", s2: "Toca <b>menú … → AI 연결 (Conexión con IA) → 연결 코드 받기 (Obtener código)</b>.", s3: "Escribe abajo el código de 8 caracteres.",
+    label: "Código de conexión", go: "Conectar", cancel: "No conectar", done: "Conectado — volviendo…", fail: "No se pudo conectar",
+    scope: "Al conectarla, esta IA podrá leer tus lienzos, tarjetas y documentos, y crear, editar y eliminar tarjetas (las tarjetas eliminadas se pueden restaurar). Puedes desconectarla cuando quieras desde la pantalla de conexión con IA de la app Canvas Note.",
+    noinfo: "Faltan los datos de conexión. Vuelve a conectar desde la pantalla de conectores de Claude o ChatGPT.", aiapp: "Una app de IA",
+    who: (n, h) => [b(n), " quiere conectarse a Canvas Note.", br(), "Al terminar volverás a ", b(h), "."],
+    err: { short: "Faltan datos de conexión. Vuelve a conectar desde tu app de IA.", len: "El código de conexión tiene 8 caracteres.", bad: "El código no es correcto o ha caducado. Obtén uno nuevo en la app.",
+      account: "No se encontró la cuenta.", login: "No se pudo iniciar sesión." } },
+  de: { name: "Deutsch", title: "KI mit Canvas Note verbinden", h1: "Mit Canvas Note verbinden",
+    s1: "Öffne die App <b>Canvas Note</b>.", s2: "Tippe auf <b>…-Menü → AI 연결 (KI-Verbindung) → 연결 코드 받기 (Code anfordern)</b>.", s3: "Gib unten den 8-stelligen Code ein.",
+    label: "Verbindungscode", go: "Verbinden", cancel: "Nicht verbinden", done: "Verbunden – du wirst zurückgeleitet …", fail: "Verbindung fehlgeschlagen",
+    scope: "Nach dem Verbinden kann diese KI deine Leinwände, Karten und Dokumente lesen sowie Karten erstellen, bearbeiten und löschen (gelöschte Karten lassen sich wiederherstellen). Du kannst die Verbindung jederzeit im Bildschirm „KI-Verbindung“ der App Canvas Note trennen.",
+    noinfo: "Verbindungsdaten fehlen. Starte erneut im Connector-Bildschirm von Claude oder ChatGPT.", aiapp: "Eine KI-App",
+    who: (n, h) => [b(n), " möchte sich mit Canvas Note verbinden.", br(), "Danach geht es zurück zu ", b(h), "."],
+    err: { short: "Verbindungsdaten unvollständig. Starte erneut in deiner KI-App.", len: "Der Verbindungscode hat 8 Zeichen.", bad: "Der Code ist falsch oder abgelaufen. Fordere in der App einen neuen an.",
+      account: "Konto nicht gefunden.", login: "Anmeldung fehlgeschlagen." } },
+  fr: { name: "Français", title: "Connecter une IA à Canvas Note", h1: "Se connecter à Canvas Note",
+    s1: "Ouvrez l’app <b>Canvas Note</b>.", s2: "Touchez <b>menu … → AI 연결 (Connexion IA) → 연결 코드 받기 (Obtenir un code)</b>.", s3: "Saisissez ci-dessous le code à 8 caractères.",
+    label: "Code de connexion", go: "Se connecter", cancel: "Ne pas connecter", done: "Connecté — retour en cours…", fail: "Connexion impossible",
+    scope: "Une fois connectée, cette IA peut lire vos toiles, cartes et documents, et créer, modifier et supprimer des cartes (les cartes supprimées peuvent être restaurées). Vous pouvez la déconnecter à tout moment depuis l’écran Connexion IA de l’app Canvas Note.",
+    noinfo: "Les informations de connexion manquent. Recommencez depuis l’écran des connecteurs de Claude ou ChatGPT.", aiapp: "Une app d’IA",
+    who: (n, h) => [b(n), " souhaite se connecter à Canvas Note.", br(), "Ensuite, vous reviendrez sur ", b(h), "."],
+    err: { short: "Informations de connexion incomplètes. Recommencez depuis votre app d’IA.", len: "Le code de connexion compte 8 caractères.", bad: "Le code est incorrect ou a expiré. Obtenez-en un nouveau dans l’app.",
+      account: "Compte introuvable.", login: "Impossible de vous connecter." } },
+  it: { name: "Italiano", title: "Collega un’IA a Canvas Note", h1: "Collegati a Canvas Note",
+    s1: "Apri l’app <b>Canvas Note</b>.", s2: "Tocca <b>menu … → AI 연결 (Connessione IA) → 연결 코드 받기 (Ottieni codice)</b>.", s3: "Inserisci qui sotto il codice di 8 caratteri.",
+    label: "Codice di collegamento", go: "Collega", cancel: "Non collegare", done: "Collegato — ti stiamo riportando indietro…", fail: "Impossibile collegare",
+    scope: "Una volta collegata, questa IA può leggere le tue tele, schede e documenti, e creare, modificare ed eliminare schede (le schede eliminate si possono ripristinare). Puoi scollegarla quando vuoi dalla schermata Connessione IA dell’app Canvas Note.",
+    noinfo: "Mancano i dati di collegamento. Ricomincia dalla schermata dei connettori di Claude o ChatGPT.", aiapp: "Un’app di IA",
+    who: (n, h) => [b(n), " vuole collegarsi a Canvas Note.", br(), "Al termine tornerai su ", b(h), "."],
+    err: { short: "Dati di collegamento incompleti. Ricomincia dalla tua app di IA.", len: "Il codice di collegamento ha 8 caratteri.", bad: "Il codice è errato o scaduto. Ottienine uno nuovo nell’app.",
+      account: "Account non trovato.", login: "Impossibile effettuare l’accesso." } },
+};
+// 서버(supabase/functions/mcp)가 한국어로 주는 오류를 고른 언어로 바꿔 보여 준다
+const SERVER_ERR = { "연결 정보가 모자라요. AI 앱에서 다시 연결해 주세요.": "short", "연결 코드는 8자예요.": "len",
+  "코드가 맞지 않거나 시간이 지났어요. 앱에서 새 코드를 받아 주세요.": "bad", "계정을 찾지 못했어요.": "account", "로그인을 만들지 못했어요.": "login" };
+function b(t) { return Object.assign(document.createElement("b"), { textContent: t }); }
+function br() { return document.createElement("br"); }
+
 const MCP = "https://xkqwwvllljrukkhpxucz.supabase.co/functions/v1/mcp";
 const params = new URLSearchParams(location.search);
 const redirect = params.get("redirect_uri") || "";
 let host = "";
 try { host = new URL(redirect).host; } catch {}
-const name = params.get("client_name") || host || "AI 앱";
-const who = document.getElementById("who");
-if (!redirect || !params.get("code_challenge")) {
-  who.textContent = "연결 정보가 없어요. Claude · ChatGPT의 커넥터 화면에서 다시 연결해 주세요.";
-  document.getElementById("form").hidden = true;
-} else {
-  who.innerHTML = "";
-  const b = document.createElement("b");
-  b.textContent = name;
-  who.append(b, "이(가) 캔버스 노트에 연결하려고 해요.", document.createElement("br"),
-    "연결이 끝나면 ", Object.assign(document.createElement("b"), { textContent: host }), "(으)로 돌아가요.");
+const ok = redirect && params.get("code_challenge");
+let L = "en";
+
+function pick() {
+  const q = params.get("lang");
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem("cn-lang"); if (s && T[s]) return s; } catch (e) {}
+  for (const raw of navigator.languages || [navigator.language || "en"]) {
+    const base = raw.toLowerCase().split("-")[0];
+    if (T[base]) return base;
+  }
+  return "en";
 }
+function apply(l) {
+  L = l; const d = T[l];
+  document.documentElement.lang = l;
+  document.title = d.title;
+  document.querySelectorAll("[data-t]").forEach(n => { const k = n.dataset.t; if (k.startsWith("s")) n.innerHTML = d[k]; else n.textContent = d[k]; });
+  const who = document.getElementById("who");
+  if (!ok) who.textContent = d.noinfo;
+  else who.replaceChildren(...d.who(params.get("client_name") || host || d.aiapp, host));
+  document.getElementById("lang").value = l;
+}
+const sel = document.getElementById("lang");
+Object.keys(T).forEach(l => sel.append(Object.assign(document.createElement("option"), { value: l, textContent: T[l].name })));
+sel.addEventListener("change", () => {
+  try { localStorage.setItem("cn-lang", sel.value); } catch (e) {}
+  apply(sel.value);
+});
+if (!ok) document.getElementById("form").hidden = true;
+apply(pick());
+
 const input = document.getElementById("code");
 input.addEventListener("input", () => {
   const raw = input.value.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 8);
@@ -86,11 +177,12 @@ document.getElementById("form").onsubmit = async (e) => {
         code_challenge: params.get("code_challenge"), state: params.get("state") }),
     });
     const body = await res.json();
-    if (!res.ok || !body.redirect) throw new Error(body.error || "연결하지 못했어요");
-    go.textContent = "연결됐어요 — 돌아가는 중…";
+    if (!res.ok || !body.redirect) throw new Error(body.error || T[L].fail);
+    go.textContent = T[L].done;
     location.href = body.redirect;
   } catch (err) {
-    error.textContent = err.message;
+    const k = SERVER_ERR[err.message];
+    error.textContent = (k && T[L].err[k]) || err.message;
     go.disabled = false;
   }
 };
