@@ -76,6 +76,24 @@
   .stage img { display:block; width:100%; height:auto; border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,.13); border:1px solid var(--line); background:#fbfaf8; }
   .stage img.page { max-width:760px; margin:0 auto; }
   .stage figcaption { margin-top:12px; font-size:15px; color:var(--faint); text-align:center; }
+  /* 문서 화면 — 맥 앱 문서 화면을 글자로 다시 그려 언어마다 바뀌게 */
+  .docmock { position:relative; background:#faf8f5; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.11); border:1px solid var(--line);
+    padding:62px 30px 26px; color:#1f1f1f; line-height:1.5; overflow:hidden; }
+  .stage .docmock { max-width:760px; margin:0 auto; border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,.13); padding:76px 40px 34px; }
+  .docmock .cnt { position:absolute; top:16px; left:0; right:0; text-align:center; font-size:12px; color:#8a8a8a; }
+  .docmock .add { display:flex; gap:18px; font-size:12.5px; color:#7d7d7d; }
+  .docmock .add span::before { content:""; display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-2px;
+    border:1.4px solid #8a8a8a; border-radius:50%; }
+  .docmock .add span + span::before { border-radius:2px; }
+  .docmock h4 { margin:8px 0 26px; font-size:31px; font-weight:800; letter-spacing:-.01em; line-height:1.25; }
+  .docmock h5 { margin:18px 0 6px; font-size:19px; font-weight:700; }
+  .docmock ul { list-style:none; margin:0; padding:0; font-size:16px; }
+  .docmock li { display:flex; align-items:flex-start; gap:10px; padding:3px 0; }
+  .docmock li::before { content:""; flex:none; margin-top:3px; width:17px; height:17px; border:1.6px solid #a3a3a3; border-radius:4px; box-sizing:border-box; }
+  .docmock li.done::before { background:#c0392b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; border-color:#c0392b; }
+  .docmock li.done { color:#a8a8a8; text-decoration:line-through; }
+  .docmock ul.dot li::before { width:6px; height:6px; margin:9px 6px 0 6px; border:0; border-radius:50%; background:#c0392b; }
+  .docmock blockquote { margin:6px 0 0; padding:2px 0 14px 18px; border-left:3px solid #d99089; color:#6f6f6f; font-size:16px; }
 
   /* 쓰임새 */
   section.block { padding:64px 0 0; }
@@ -187,6 +205,7 @@
     <div class="tabs" role="tablist" id="tabs"></div>
     <figure class="stage">
       <img id="stage-img" src="img/board.jpg" width="1800" height="844" alt="">
+      <div id="stage-doc" class="docmock" hidden></div>
       <figcaption id="stage-cap"></figcaption>
     </figure>
   </div>
@@ -199,7 +218,7 @@
   </section>
 
   <div class="feature" id="place"><div class="copy"></div><div class="media"><img src="img/board.jpg" loading="lazy" alt=""></div></div>
-  <div class="feature flip" id="write"><div class="copy"></div><div class="media"><img src="img/doc.jpg" loading="lazy" alt=""><div style="height:14px"></div><img src="img/notebook.jpg" loading="lazy" alt=""></div></div>
+  <div class="feature flip" id="write"><div class="copy"></div><div class="media"><div class="docmock"></div><div style="height:14px"></div><img src="img/notebook.jpg" loading="lazy" alt=""></div></div>
   <div class="feature full" id="study"><div class="copy"></div></div>
   <div class="feature" id="plan"><div class="copy"></div><div class="media"><img src="img/diary.jpg" loading="lazy" alt=""></div></div>
   <div class="feature full" id="show"><div class="copy"></div></div>
@@ -217,10 +236,10 @@
     <h2 class="title" data-i="pricing.title"></h2>
     <p class="sub" data-i="pricing.sub"></p>
     <div class="plans">
-      <div class="card plan"><h3 data-i="pricing.free"></h3><div class="amt">₩0</div><ul id="free-list"></ul></div>
+      <div class="card plan"><h3 data-i="pricing.free"></h3><div class="amt" data-i="pricing.free0"></div><ul id="free-list"></ul></div>
       <div class="card plan pro-plan"><h3>Pro</h3>
-        <div class="amt">₩4,900 <small data-i="pricing.month"></small></div>
-        <div class="amt" style="font-size:20px">₩39,000 <small data-i="pricing.year"></small></div>
+        <div class="amt"><span data-i="pricing.proMonth"></span> <small data-i="pricing.month"></small></div>
+        <div class="amt" style="font-size:20px"><span data-i="pricing.proYear"></span> <small data-i="pricing.year"></small></div>
         <ul id="pro-list"></ul></div>
     </div>
   </section>
@@ -237,7 +256,7 @@
   © 버터필름 · Butter Film
 </footer>
 
-<script src="i18n.js?v=1"></script>
-<script src="home.js?v=1"></script>
+<script src="i18n.js?v=3"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>

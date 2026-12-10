@@ -4,7 +4,7 @@
   const T = window.CN_I18N, LANGS = Object.keys(T);
   const SECS = ["place", "write", "study", "plan", "show", "connect"];
   const EMOJI = ["🧳", "📚", "🎤", "💡"];
-  const TABS = [["img/board.jpg", false], ["img/doc.jpg", true], ["img/notebook.jpg", true], ["img/diary.jpg", true]];
+  const TABS = [["img/board.jpg", false], [null, true], ["img/notebook.jpg", true], ["img/diary.jpg", true]];
   let tab = 0;
 
   function pick() {
@@ -28,11 +28,21 @@
     return box;
   }
 
+  // 문서 화면: 맥 앱 문서(할 일 · 목록 · 인용)를 고른 언어의 글로 그린다. 글자 수는 앱처럼 제목 빼고 빈칸 빼고 센다.
+  function renderDoc(box, c) {
+    const n = Array.from([c.d1, ...c.todo, c.d2, ...c.list, c.quote].join("").replace(/\s/g, "")).length;
+    const add = el("div", "add"); add.append(el("span", "", c.icon), el("span", "", c.cover));
+    const todo = el("ul"); c.todo.forEach((t, k) => todo.append(el("li", k === 0 ? "done" : "", t)));
+    const list = el("ul", "dot"); c.list.forEach(t => list.append(el("li", "", t)));
+    box.replaceChildren(el("div", "cnt", c.count.replace("{n}", n)), add, el("h4", "", c.title), el("h5", "", c.d1), todo, el("h5", "", c.d2), list, el("blockquote", "", c.quote));
+  }
+
   function showTab(d, i) {
     tab = i;
     document.querySelectorAll("#tabs button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    const img = document.getElementById("stage-img");
-    img.src = TABS[i][0]; img.classList.toggle("page", TABS[i][1]); img.alt = d.imgAlt;
+    const img = document.getElementById("stage-img"), doc = document.getElementById("stage-doc");
+    img.hidden = !TABS[i][0]; doc.hidden = !!TABS[i][0];
+    if (TABS[i][0]) { img.src = TABS[i][0]; img.classList.toggle("page", TABS[i][1]); img.alt = d.imgAlt; }
     document.getElementById("stage-cap").textContent = d.tabs[i][1];
   }
 
@@ -49,6 +59,8 @@
     d.secs.forEach((s, i) => { drop.append(link("#" + SECS[i], s.eyebrow, s.menu)); menu.append(link("#" + SECS[i], s.eyebrow, s.menu)); });
     menu.append(link("#pricing", d.nav.pricing), link("#devices", d.nav.devices));
     menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { a.closest("details").open = false; }));
+
+    document.querySelectorAll(".docmock").forEach(b => { renderDoc(b, d.doc); b.setAttribute("role", "img"); b.setAttribute("aria-label", d.imgAlt); });
 
     // 화면 탭
     const tabs = document.getElementById("tabs");

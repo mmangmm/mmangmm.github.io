@@ -10,6 +10,7 @@ window.CN_I18N = {
   tabs: [["판", "판 — 메모 · 문서 · 노트북 · 다이어리 · 폴더를 놓고 선으로 이어요"], ["문서", "문서 — 할 일 · 목록 · 인용을 바로 써요"],
     ["노트북", "노트북 — 펜 · 형광펜 · 색연필로 손글씨"], ["다이어리", "다이어리 — 연간 계획에 날짜를 표시해요"]],
   imgAlt: "캔버스 노트 맥 앱 화면",
+  doc: {"icon": "아이콘 추가", "cover": "커버 추가", "count": "{n}자", "title": "여행 일정", "d1": "첫날", "todo": ["공항에서 렌터카 받기", "협재 해변 산책", "저녁은 흑돼지"], "d2": "둘째 날", "list": ["아침 일찍 성산일출봉", "점심은 고기국수", "오후에 우도 배 타기"], "quote": "비 오면 박물관으로 바꾸기"},
   uses: { eyebrow: "쓰임새", title: "이럴 때 써요", sub: "하나의 판에 필요한 것을 모두 모아 두고, 한눈에 보면서 정리해요.", items: [
     ["여행 계획", "할 일 메모, 날짜별 일정 문서, 손그림 스케치, 다이어리 날짜 표시를 한 판에."],
     ["수업 · 시험 공부", "과목마다 폴더, 강의 PDF에 필기, 녹음하며 필기, 암기 카드와 오늘 복습."],
@@ -40,6 +41,7 @@ window.CN_I18N = {
     ["아이폰", "곧", "캔버스를 보고, 발표할 때 리모컨으로 써요. 고치는 것은 아이패드 · 맥에서 해요."]] },
   pricing: { eyebrow: "가격", title: "무료로 시작하고, 필요할 때 Pro로", sub: "처음 구독하면 14일 무료예요. 한 번 구독하면 같은 계정의 맥 · 아이패드 · 아이폰에서 모두 열려요.",
     free: "무료", freeItems: ["캔버스 · 노트북 · 다이어리 · 문서 · 폴더 하나씩", "메모 · 손글씨 · 사진 · PDF · 녹음", "계정 동기화"],
+    free0: "₩0", proMonth: "₩4,900", proYear: "₩39,000",
     month: "/ 한 달", year: "/ 한 해 (넉 달 남짓 아낌)", proItems: ["캔버스 · 노트북 · 다이어리 · 문서 · 폴더를 마음껏", "함께 쓰기 · 웹 링크 공유", "AI 연결(Claude · ChatGPT)", "템플릿 전부"] },
   cta: { title: "지금 맥에서 시작해 보세요", sub: "무료로 받아 바로 쓸 수 있어요." },
   footer: { download: "맥 앱 받기", privacy: "개인정보 처리방침", contact: "문의" }
@@ -52,6 +54,7 @@ window.CN_I18N = {
   tabs: [["Canvas", "Canvas — place notes, documents, notebooks, diaries and folders, and connect them with lines"], ["Document", "Document — write to-dos, lists and quotes right away"],
     ["Notebook", "Notebook — handwriting with pen, highlighter and colored pencil"], ["Diary", "Diary — mark dates on the yearly planner"]],
   imgAlt: "Canvas Note on Mac",
+  doc: {"icon": "Add icon", "cover": "Add cover", "count": "{n} characters", "title": "Trip plan", "d1": "Day 1", "todo": ["Pick up the rental car at the airport", "Walk on Hyeopjae Beach", "Black pork for dinner"], "d2": "Day 2", "list": ["Seongsan Ilchulbong early in the morning", "Gogi-guksu for lunch", "Ferry to Udo in the afternoon"], "quote": "If it rains, go to the museum instead"},
   uses: { eyebrow: "Use cases", title: "What people use it for", sub: "Gather everything you need on one canvas and organize it at a glance.", items: [
     ["Trip planning", "To-do notes, a day-by-day itinerary, hand-drawn sketches and dates marked in your diary — all on one canvas."],
     ["Classes and exams", "A folder per subject, notes on lecture PDFs, notes taken while recording, flashcards and today’s review."],
@@ -82,6 +85,7 @@ window.CN_I18N = {
     ["iPhone", "Soon", "View canvases and use it as a remote when presenting. Editing happens on iPad and Mac."]] },
   pricing: { eyebrow: "Pricing", title: "Start free, upgrade to Pro when you need it", sub: "First-time subscribers get 14 days free. One subscription unlocks Pro on Mac, iPad and iPhone with the same account.",
     free: "Free", freeItems: ["One each of canvases, notebooks, diaries, documents and folders", "Notes, handwriting, photos, PDFs and recordings", "Account sync"],
+    free0: "$0", proMonth: "$4", proYear: "$30",
     month: "/ month", year: "/ year (about 4 months free)", proItems: ["Unlimited canvases, notebooks, diaries, documents and folders", "Collaboration and web link sharing", "AI connection (Claude, ChatGPT)", "Every template"] },
   cta: { title: "Start on your Mac today", sub: "Download it free and start right away." },
   footer: { download: "Download for Mac", privacy: "Privacy", contact: "Contact" }
@@ -94,6 +98,7 @@ window.CN_I18N = {
   tabs: [["キャンバス", "キャンバス — メモ・書類・ノートブック・ダイアリー・フォルダを置いて線でつなぐ"], ["書類", "書類 — ToDo・リスト・引用をすぐに書ける"],
     ["ノートブック", "ノートブック — ペン・蛍光ペン・色鉛筆で手書き"], ["ダイアリー", "ダイアリー — 年間プランナーに日付をマーク"]],
   imgAlt: "Canvas Note Macアプリの画面",
+  doc: {"icon": "アイコンを追加", "cover": "カバーを追加", "count": "{n}文字", "title": "旅行の予定", "d1": "1日目", "todo": ["空港でレンタカーを受け取る", "挟才ビーチを散歩", "夕食は黒豚"], "d2": "2日目", "list": ["朝早く城山日出峰へ", "昼食はコギグクス", "午後は牛島へ船で"], "quote": "雨なら博物館に変更"},
   uses: { eyebrow: "使い方", title: "こんなときに", sub: "必要なものを1枚のキャンバスに集めて、ひと目で整理できます。", items: [
     ["旅行の計画", "ToDoメモ、日ごとの旅程、手描きのスケッチ、ダイアリーの日付をすべて1枚に。"],
     ["授業・試験勉強", "科目ごとのフォルダ、講義PDFへの書き込み、録音しながらのメモ、暗記カードと今日の復習。"],
@@ -124,6 +129,7 @@ window.CN_I18N = {
     ["iPhone", "まもなく", "キャンバスを見たり、発表のリモコンに。編集はiPadとMacで。"]] },
   pricing: { eyebrow: "料金", title: "無料で始めて、必要なときにProへ", sub: "初めての登録は14日間無料。1回の登録で、同じアカウントのMac・iPad・iPhoneすべてでProが使えます。",
     free: "無料", freeItems: ["キャンバス・ノートブック・ダイアリー・書類・フォルダを1つずつ", "メモ・手書き・写真・PDF・録音", "アカウント同期"],
+    free0: "¥0", proMonth: "¥600", proYear: "¥4,800",
     month: "/ 月", year: "/ 年(約4か月分お得)", proItems: ["キャンバス・ノートブック・ダイアリー・書類・フォルダを無制限に", "共同編集・Webリンク共有", "AI連携(Claude・ChatGPT)", "すべてのテンプレート"] },
   cta: { title: "今すぐMacで始めましょう", sub: "無料で入手して、すぐに使えます。" },
   footer: { download: "Macアプリを入手", privacy: "プライバシーポリシー", contact: "お問い合わせ" }
@@ -136,6 +142,7 @@ window.CN_I18N = {
   tabs: [["Lienzo", "Lienzo — coloca notas, documentos, cuadernos, agendas y carpetas y conéctalos con líneas"], ["Documento", "Documento — escribe tareas, listas y citas al instante"],
     ["Cuaderno", "Cuaderno — escritura a mano con pluma, marcador y lápiz de color"], ["Agenda", "Agenda — marca fechas en el planificador anual"]],
   imgAlt: "Canvas Note en Mac",
+  doc: {"icon": "Añadir icono", "cover": "Añadir portada", "count": "{n} caracteres", "title": "Plan del viaje", "d1": "Día 1", "todo": ["Recoger el coche de alquiler en el aeropuerto", "Paseo por la playa de Hyeopjae", "Cerdo negro para cenar"], "d2": "Día 2", "list": ["Seongsan Ilchulbong a primera hora", "Gogi-guksu para comer", "Barco a Udo por la tarde"], "quote": "Si llueve, cambiar al museo"},
   uses: { eyebrow: "Usos", title: "Para qué sirve", sub: "Reúne todo lo que necesitas en un lienzo y organízalo de un vistazo.", items: [
     ["Planear un viaje", "Notas de tareas, itinerario día a día, bocetos a mano y fechas marcadas en la agenda, todo en un lienzo."],
     ["Clases y exámenes", "Una carpeta por asignatura, apuntes sobre los PDF de clase, notas mientras grabas, tarjetas de memoria y el repaso de hoy."],
@@ -166,7 +173,8 @@ window.CN_I18N = {
     ["iPhone", "Pronto", "Mira tus lienzos y úsalo como mando al presentar. La edición se hace en iPad y Mac."]] },
   pricing: { eyebrow: "Precios", title: "Empieza gratis y pasa a Pro cuando lo necesites", sub: "La primera suscripción incluye 14 días gratis. Una suscripción activa Pro en Mac, iPad e iPhone con la misma cuenta.",
     free: "Gratis", freeItems: ["Un lienzo, un cuaderno, una agenda, un documento y una carpeta", "Notas, escritura a mano, fotos, PDF y grabaciones", "Sincronización de la cuenta"],
-    month: "/ mes", year: "/ año (unos 4 meses gratis)", proItems: ["Lienzos, cuadernos, agendas, documentos y carpetas sin límite", "Colaboración y enlaces web", "Conexión con IA (Claude, ChatGPT)", "Todas las plantillas"] },
+    free0: "0 €", proMonth: "4 €", proYear: "28 €",
+    month: "/ mes", year: "/ año (unos 5 meses gratis)", proItems: ["Lienzos, cuadernos, agendas, documentos y carpetas sin límite", "Colaboración y enlaces web", "Conexión con IA (Claude, ChatGPT)", "Todas las plantillas"] },
   cta: { title: "Empieza hoy en tu Mac", sub: "Descárgalo gratis y empieza al momento." },
   footer: { download: "Descargar para Mac", privacy: "Privacidad", contact: "Contacto" }
  },
@@ -178,6 +186,7 @@ window.CN_I18N = {
   tabs: [["Leinwand", "Leinwand – Notizen, Dokumente, Notizbücher, Tagebücher und Ordner platzieren und mit Linien verbinden"], ["Dokument", "Dokument – Aufgaben, Listen und Zitate sofort schreiben"],
     ["Notizbuch", "Notizbuch – Handschrift mit Stift, Textmarker und Buntstift"], ["Tagebuch", "Tagebuch – Tage im Jahresplaner markieren"]],
   imgAlt: "Canvas Note auf dem Mac",
+  doc: {"icon": "Symbol hinzufügen", "cover": "Titelbild hinzufügen", "count": "{n} Zeichen", "title": "Reiseplan", "d1": "Tag 1", "todo": ["Mietwagen am Flughafen abholen", "Spaziergang am Hyeopjae-Strand", "Abends schwarzes Schwein"], "d2": "Tag 2", "list": ["Früh morgens zum Seongsan Ilchulbong", "Mittags Gogi-Guksu", "Nachmittags mit der Fähre nach Udo"], "quote": "Bei Regen stattdessen ins Museum"},
   uses: { eyebrow: "Einsatz", title: "Wofür man es nutzt", sub: "Sammle alles, was du brauchst, auf einer Leinwand und behalte den Überblick.", items: [
     ["Reiseplanung", "Aufgabennotizen, Tagesplan, Handskizzen und markierte Tage im Tagebuch – alles auf einer Leinwand."],
     ["Unterricht und Prüfungen", "Ein Ordner pro Fach, Notizen auf Vorlesungs-PDFs, Mitschriften beim Aufnehmen, Lernkarten und die heutige Wiederholung."],
@@ -208,7 +217,8 @@ window.CN_I18N = {
     ["iPhone", "Bald", "Leinwände ansehen und beim Präsentieren als Fernbedienung nutzen. Bearbeitet wird auf iPad und Mac."]] },
   pricing: { eyebrow: "Preise", title: "Kostenlos starten, bei Bedarf Pro", sub: "Beim ersten Abo sind 14 Tage kostenlos. Ein Abo schaltet Pro auf Mac, iPad und iPhone mit demselben Konto frei.",
     free: "Kostenlos", freeItems: ["Je eine Leinwand, ein Notizbuch, ein Tagebuch, ein Dokument und ein Ordner", "Notizen, Handschrift, Fotos, PDFs und Aufnahmen", "Kontosynchronisierung"],
-    month: "/ Monat", year: "/ Jahr (rund 4 Monate gespart)", proItems: ["Unbegrenzt Leinwände, Notizbücher, Tagebücher, Dokumente und Ordner", "Zusammenarbeit und Weblinks", "KI-Verbindung (Claude, ChatGPT)", "Alle Vorlagen"] },
+    free0: "0 €", proMonth: "4 €", proYear: "28 €",
+    month: "/ Monat", year: "/ Jahr (rund 5 Monate gespart)", proItems: ["Unbegrenzt Leinwände, Notizbücher, Tagebücher, Dokumente und Ordner", "Zusammenarbeit und Weblinks", "KI-Verbindung (Claude, ChatGPT)", "Alle Vorlagen"] },
   cta: { title: "Starte jetzt auf deinem Mac", sub: "Kostenlos laden und sofort loslegen." },
   footer: { download: "Für Mac laden", privacy: "Datenschutz", contact: "Kontakt" }
  },
@@ -220,6 +230,7 @@ window.CN_I18N = {
   tabs: [["Toile", "Toile — placez notes, documents, carnets, agendas et dossiers, et reliez-les par des traits"], ["Document", "Document — écrivez tâches, listes et citations immédiatement"],
     ["Carnet", "Carnet — écriture manuscrite au stylo, au surligneur et au crayon de couleur"], ["Agenda", "Agenda — marquez des dates dans le planificateur annuel"]],
   imgAlt: "Canvas Note sur Mac",
+  doc: {"icon": "Ajouter une icône", "cover": "Ajouter une couverture", "count": "{n} caractères", "title": "Programme du voyage", "d1": "Jour 1", "todo": ["Récupérer la voiture de location à l’aéroport", "Balade sur la plage de Hyeopjae", "Porc noir au dîner"], "d2": "Jour 2", "list": ["Seongsan Ilchulbong tôt le matin", "Gogi-guksu au déjeuner", "Bateau pour Udo l’après-midi"], "quote": "S’il pleut, aller plutôt au musée"},
   uses: { eyebrow: "Usages", title: "À quoi ça sert", sub: "Rassemblez tout ce dont vous avez besoin sur une toile et organisez-le d’un coup d’œil.", items: [
     ["Préparer un voyage", "Notes de tâches, programme jour par jour, croquis à main levée et dates marquées dans l’agenda, sur une même toile."],
     ["Cours et examens", "Un dossier par matière, des annotations sur les PDF de cours, des notes prises en enregistrant, des cartes mémoire et la révision du jour."],
@@ -250,7 +261,8 @@ window.CN_I18N = {
     ["iPhone", "Bientôt", "Consultez vos toiles et utilisez-le comme télécommande en présentation. La modification se fait sur iPad et Mac."]] },
   pricing: { eyebrow: "Tarifs", title: "Commencez gratuitement, passez à Pro au besoin", sub: "Le premier abonnement inclut 14 jours gratuits. Un seul abonnement débloque Pro sur Mac, iPad et iPhone avec le même compte.",
     free: "Gratuit", freeItems: ["Une toile, un carnet, un agenda, un document et un dossier", "Notes, écriture manuscrite, photos, PDF et enregistrements", "Synchronisation du compte"],
-    month: "/ mois", year: "/ an (environ 4 mois offerts)", proItems: ["Toiles, carnets, agendas, documents et dossiers illimités", "Collaboration et liens web", "Connexion IA (Claude, ChatGPT)", "Tous les modèles"] },
+    free0: "0 €", proMonth: "4 €", proYear: "28 €",
+    month: "/ mois", year: "/ an (environ 5 mois offerts)", proItems: ["Toiles, carnets, agendas, documents et dossiers illimités", "Collaboration et liens web", "Connexion IA (Claude, ChatGPT)", "Tous les modèles"] },
   cta: { title: "Commencez dès aujourd’hui sur votre Mac", sub: "Téléchargez-la gratuitement et lancez-vous." },
   footer: { download: "Télécharger pour Mac", privacy: "Confidentialité", contact: "Contact" }
  },
@@ -262,6 +274,7 @@ window.CN_I18N = {
   tabs: [["Tela", "Tela — posiziona note, documenti, quaderni, agende e cartelle e collegali con linee"], ["Documento", "Documento — scrivi subito attività, elenchi e citazioni"],
     ["Quaderno", "Quaderno — scrittura a mano con penna, evidenziatore e matita colorata"], ["Agenda", "Agenda — segna le date nel planner annuale"]],
   imgAlt: "Canvas Note su Mac",
+  doc: {"icon": "Aggiungi icona", "cover": "Aggiungi copertina", "count": "{n} caratteri", "title": "Programma del viaggio", "d1": "Giorno 1", "todo": ["Ritirare l’auto a noleggio in aeroporto", "Passeggiata sulla spiaggia di Hyeopjae", "Maiale nero a cena"], "d2": "Giorno 2", "list": ["Seongsan Ilchulbong di primo mattino", "Gogi-guksu a pranzo", "Traghetto per Udo nel pomeriggio"], "quote": "Se piove, si va al museo"},
   uses: { eyebrow: "Usi", title: "A cosa serve", sub: "Raccogli tutto ciò che ti serve su una tela e organizzalo a colpo d’occhio.", items: [
     ["Organizzare un viaggio", "Note di cose da fare, programma giorno per giorno, schizzi a mano e date segnate in agenda, su un’unica tela."],
     ["Lezioni ed esami", "Una cartella per materia, appunti sui PDF delle lezioni, note prese mentre registri, flashcard e il ripasso di oggi."],
@@ -292,7 +305,8 @@ window.CN_I18N = {
     ["iPhone", "Presto", "Guarda le tue tele e usalo come telecomando quando presenti. Si modifica su iPad e Mac."]] },
   pricing: { eyebrow: "Prezzi", title: "Inizia gratis, passa a Pro quando ti serve", sub: "Il primo abbonamento include 14 giorni gratis. Un solo abbonamento sblocca Pro su Mac, iPad e iPhone con lo stesso account.",
     free: "Gratis", freeItems: ["Una tela, un quaderno, un’agenda, un documento e una cartella", "Note, scrittura a mano, foto, PDF e registrazioni", "Sincronizzazione dell’account"],
-    month: "/ mese", year: "/ anno (circa 4 mesi gratis)", proItems: ["Tele, quaderni, agende, documenti e cartelle senza limiti", "Collaborazione e link web", "Connessione IA (Claude, ChatGPT)", "Tutti i modelli"] },
+    free0: "0 €", proMonth: "4 €", proYear: "28 €",
+    month: "/ mese", year: "/ anno (circa 5 mesi gratis)", proItems: ["Tele, quaderni, agende, documenti e cartelle senza limiti", "Collaborazione e link web", "Connessione IA (Claude, ChatGPT)", "Tutti i modelli"] },
   cta: { title: "Inizia oggi sul tuo Mac", sub: "Scaricalo gratis e inizia subito." },
   footer: { download: "Scarica per Mac", privacy: "Privacy", contact: "Contatti" }
  }
