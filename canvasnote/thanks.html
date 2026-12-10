@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>캔버스 노트 Pro — 고마워요 · Thank you</title>
+<style>
+  :root { --desk:#f3f1ee; --paper:#fbfaf8; --ink:#262626; --faint:rgba(38,38,38,.5); --line:rgba(38,38,38,.08); --note:#fbf7ef; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:var(--desk); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+  .card { width:100%; max-width:480px; background:var(--note); border-radius:8px; padding:32px 30px 28px; box-shadow:0 3px 14px rgba(0,0,0,.06); border:1px solid rgba(38,38,38,.06); }
+  h1 { font-size:24px; margin:0 0 10px; }
+  p { margin:0 0 12px; }
+  .en { margin-top:22px; padding-top:18px; border-top:1px solid rgba(38,38,38,.12); color:rgba(38,38,38,.75); font-size:15px; }
+  .en h1 { font-size:18px; margin-bottom:6px; }
+  .open { display:inline-block; margin:6px 0 4px; padding:10px 20px; border-radius:999px; background:#6b625a; color:#fff; text-decoration:none; font-weight:600; }
+  .muted { color:var(--faint); font-size:14px; }
+  a { color:#8A5A2B; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="ok">
+    <h1>Pro를 시작했어요</h1>
+    <p>구독해 주셔서 고마워요. 캔버스 노트로 돌아가면 몇 초 안에 Pro가 열려요. 같은 계정으로 로그인한 아이패드 · 아이폰에서도 함께 열려요.</p>
+    <a class="open" href="canvasnote://">캔버스 노트 열기</a>
+    <p class="muted">Pro가 바로 보이지 않으면 앱의 Pro 화면에서 “구입 복원”을 눌러 주세요. 영수증은 결제한 이메일로 가요.</p>
+    <div class="en">
+      <h1>You’re on Pro</h1>
+      <p>Thanks for subscribing. Go back to Canvas Note and Pro unlocks within a few seconds, on every iPad and iPhone signed in to the same account too. If it doesn’t show, tap “Restore” on the Pro screen. Your receipt is sent to the email you paid with.</p>
+    </div>
+  </section>
+  <section id="fail" hidden>
+    <h1>결제가 끝나지 않았어요</h1>
+    <p>요금이 나가지 않았어요. 캔버스 노트로 돌아가 Pro 화면에서 다시 해 주세요.</p>
+    <a class="open" href="canvasnote://">캔버스 노트 열기</a>
+    <div class="en">
+      <h1>Payment didn’t go through</h1>
+      <p>You weren’t charged. Go back to Canvas Note and try again from the Pro screen.</p>
+    </div>
+  </section>
+  <p class="muted" style="margin-top:20px">문의 · Contact <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a> · <a href="privacy.html">개인정보 · Privacy</a></p>
+</main>
+<script>
+  // 결제 창이 붙여 주는 status(active · succeeded · failed · cancelled …)로 문구를 고른다
+  const status = new URLSearchParams(location.search).get("status");
+  if (status && /fail|cancel/i.test(status)) {
+    document.getElementById("ok").hidden = true;
+    document.getElementById("fail").hidden = false;
+  }
+</script>
+</body>
+</html>
