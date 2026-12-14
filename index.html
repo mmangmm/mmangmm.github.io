@@ -28,6 +28,8 @@ a { color: var(--blue-ink); }
 .brand { font-weight: 800; font-size: 18px; letter-spacing: -.01em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .brand i { width: 14px; height: 14px; border-radius: 4px; background: var(--butter); display: inline-block; }
 .lang { margin-left: auto; display: flex; gap: 4px; }
+.toplink { font-size: 14px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 3px 10px; margin-right: 8px; }
+.toplink:hover { border-color: var(--ash); }
 .lang button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--raised); color: var(--ash);
   border-radius: 8px; padding: 3px 10px; cursor: pointer; }
 .lang button[aria-pressed="true"] { color: var(--ink); border-color: var(--ash); }
@@ -67,6 +69,7 @@ html[lang="en"] [data-en] { display: revert; }
 <div class="top"><div class="wrap">
   <a class="brand" href="./"><i></i>The Butters</a>
   <div class="lang">
+    <a class="toplink" href="links/"><span data-ko>링크</span><span data-en>Links</span></a>
     <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
     <button type="button" data-lang="en" aria-pressed="false">English</button>
   </div>
@@ -127,6 +130,7 @@ html[lang="en"] [data-en] { display: revert; }
 
 <footer><div class="wrap">
   <span>© 2026 The Butters</span>
+  <span><a href="links/"><span data-ko>링크 모음</span><span data-en>Links</span></a> · <a href="https://www.youtube.com/@somangvideo">YouTube</a> · <a href="https://www.instagram.com/mmangmm/">Instagram</a></span>
   <span><span data-ko>문의</span><span data-en>Contact</span> · <a href="mailto:mmangmm@naver.com">mmangmm@naver.com</a></span>
 </div></footer>
 
