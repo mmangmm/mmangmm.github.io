@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Butters</title>
+<link rel="canonical" href="https://thebutters.app/links/">
+<meta name="description" content="The Butters — 영상 · 사진 · 앱 링크 모음">
+<meta property="og:title" content="The Butters">
+<meta property="og:description" content="영상 · 사진 · 앱 링크 모음">
+<meta name="theme-color" content="#1c1b19">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #1c1b19; }
+body { color: #fff; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif; word-break: keep-all; }
+
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.bg video, .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(20,19,17,.25) 0%, rgba(20,19,17,.45) 45%, rgba(20,19,17,.75) 100%); }
+
+main { position: relative; z-index: 1; max-width: 460px; margin: 0 auto;
+  padding: calc(56px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom)); }
+
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
+.logo { width: 84px; height: 84px; border-radius: 50%; flex: none; background: #f3d36b; color: #262522;
+  display: grid; place-items: center; font-weight: 800; font-size: 34px; box-shadow: 0 0 0 3px rgba(255,255,255,.85); }
+.head h1 { margin: 0 0 2px; font-size: 24px; letter-spacing: -.01em; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+.head p { margin: 0 0 10px; font-size: 14px; opacity: .85; }
+.social { display: flex; gap: 14px; }
+.social a { color: #fff; display: block; }
+.social svg { width: 24px; height: 24px; fill: currentColor; display: block; filter: drop-shadow(0 1px 4px rgba(0,0,0,.4)); }
+
+.link { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px; margin-bottom: 12px;
+  color: #fff; text-decoration: none; border-radius: 16px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  transition: background .15s, transform .15s; }
+.link.gap { margin-bottom: 28px; }
+.link:hover { background: rgba(255,255,255,.22); transform: translateY(-1px); }
+.link .ic { width: 40px; height: 40px; flex: none; display: grid; place-items: center; }
+.link .ic img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+/* 맥 아이콘은 그림 둘레에 투명 여백(128 중 100만 그림)이 있어 그만큼 키운다 */
+.link .ic img.mac { width: 44px; height: 44px; margin: -5px; border-radius: 0; }
+.link .ic svg { width: 28px; height: 28px; fill: currentColor; }
+.link span.t { flex: 1; text-align: center; padding-right: 24px; }
+.link b { display: block; font-size: 16px; font-weight: 600; }
+.link small { display: block; font-size: 12.5px; opacity: .8; }
+
+.apps { margin-top: 44px; text-align: center; }
+.apps h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; opacity: .7; margin: 0 0 12px; }
+.apps .row { display: flex; justify-content: center; gap: 14px; }
+.apps a { display: block; width: 46px; height: 46px; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35); transition: transform .15s; }
+.apps a:hover { transform: translateY(-2px); }
+.apps img { width: 100%; height: 100%; display: block; }
+.videos { margin-top: 30px; }
+.videos h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; opacity: .7; margin: 0 0 12px; text-align: center; }
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.vgrid a { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+  background: rgba(255,255,255,.1); color: #fff; text-decoration: none; }
+.vgrid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.vgrid a:hover img { transform: scale(1.04); }
+.vgrid a::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+.vgrid span { position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 1; font-size: 11px; line-height: 1.3; font-weight: 600;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.more { display: block; margin: 12px auto 0; width: max-content; font-size: 13px; color: #fff; opacity: .8;
+  text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; }
+.more:hover { opacity: 1; }
+footer { margin-top: 36px; text-align: center; font-size: 12px; opacity: .6; }
+footer a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) { .bg video { display: none; } .bg { background: url(bg.jpg) center/cover; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="bg.jpg">
+    <source src="bg.mp4" type="video/mp4">
+  </video>
+</div>
+
+<main>
+  <div class="head">
+    <div class="logo">B</div>
+    <div>
+      <h1>The Butters</h1>
+      <p>filmmaker, photographer, traveler</p>
+      <div class="social">
+        <a href="https://www.youtube.com/@somangvideo" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a href="https://www.instagram.com/mmangmm/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+        <a href="mailto:mmangmm@naver.com" aria-label="메일" data-i-label="mail"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l10 6.3 10-6.3V6H2zm0 2.9V18h20V8.9l-10 6.3L2 8.9z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <a class="link" href="https://www.youtube.com/@somangvideo">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
+    <span class="t"><b data-i="yt">유튜브 소망비디오</b></span>
+  </a>
+  <a class="link gap" href="https://www.instagram.com/mmangmm/">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span>
+    <span class="t"><b data-i="ig">인스타그램</b></span>
+  </a>
+  <a class="link" href="https://thebutters.app/">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.3 8.3 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.3 8.3 0 0 1 0 4h-3.4z"/></svg></span>
+    <span class="t"><b>thebutters.app</b></span>
+  </a>
+  <a class="link" href="https://thebutters.app/butter-camera/" data-ios="https://apps.apple.com/app/id6828787678" data-android="https://play.google.com/store/apps/details?id=com.somang.buttercamera">
+    <span class="ic"><img src="../img/camera.jpg" alt=""></span>
+    <span class="t"><b data-i="cam">버터 카메라</b><small data-i="camDesc">필름 색감 카메라 · iPhone · Android</small></span>
+  </a>
+  <a class="link" href="https://thebutters.app/butter-edit/">
+    <span class="ic"><img class="mac" src="../img/edit.png" alt=""></span>
+    <span class="t"><b data-i="edit">버터 에디트</b><small data-i="editDesc">사진 편집 · Mac · Windows</small></span>
+  </a>
+
+  <div class="apps">
+    <h2>MADE BY THE BUTTERS</h2>
+    <div class="row">
+      <a href="https://thebutters.app/butter-diary/" data-ios="https://apps.apple.com/app/id6829740241" data-android="https://play.google.com/store/apps/details?id=com.somang.butterdiary" aria-label="butter diary"><img src="../img/diary.jpg" alt=""></a>
+      <a href="https://thebutters.app/runvery/" data-ios="https://apps.apple.com/app/id6828036317" data-android="https://play.google.com/store/apps/details?id=com.somang.runveryrun" aria-label="runvery"><img src="../img/runvery.jpg" alt=""></a>
+    </div>
+  </div>
+
+  <div class="videos">
+    <h2>YOUTUBE</h2>
+    <div class="vgrid" id="vgrid"></div>
+    <a class="more" href="https://www.youtube.com/@somangvideo" data-i="more">영상 더 보기 ›</a>
+  </div>
+
+  <footer>© 2026 The Butters</footer>
+</main>
+<script>
+// 휴대폰 · 브라우저 언어에 맞춰 글을 바꾼다. 한국어는 쪽에 적힌 그대로, 목록에 없는 언어는 영어.
+// ?lang=ja 처럼 주소로 고를 수도 있다.
+(function () {
+  var T = {
+    en:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Film camera · iPhone · Android", edit: "Butter Edit", editDesc: "Photo editor · Mac · Windows", more: "More videos ›", mail: "Email" },
+    ja:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "フィルム風カメラ · iPhone · Android", edit: "Butter Edit", editDesc: "写真編集 · Mac · Windows", more: "もっと見る ›", mail: "メール" },
+    "zh-Hans": { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "胶片风相机 · iPhone · Android", edit: "Butter Edit", editDesc: "照片编辑 · Mac · Windows", more: "更多视频 ›", mail: "邮件" },
+    "zh-Hant": { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "底片風相機 · iPhone · Android", edit: "Butter Edit", editDesc: "相片編輯 · Mac · Windows", more: "更多影片 ›", mail: "郵件" },
+    de:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Filmkamera · iPhone · Android", edit: "Butter Edit", editDesc: "Fotobearbeitung · Mac · Windows", more: "Mehr Videos ›", mail: "E-Mail" },
+    fr:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Caméra effet film · iPhone · Android", edit: "Butter Edit", editDesc: "Retouche photo · Mac · Windows", more: "Plus de vidéos ›", mail: "E-mail" },
+    es:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Cámara estilo film · iPhone · Android", edit: "Butter Edit", editDesc: "Editor de fotos · Mac · Windows", more: "Más videos ›", mail: "Correo" },
+    "pt-BR":   { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Câmera estilo filme · iPhone · Android", edit: "Butter Edit", editDesc: "Editor de fotos · Mac · Windows", more: "Mais vídeos ›", mail: "E-mail" },
+    it:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Camera effetto film · iPhone · Android", edit: "Butter Edit", editDesc: "Fotoritocco · Mac · Windows", more: "Altri video ›", mail: "Email" },
+    th:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "กล้องโทนฟิล์ม · iPhone · Android", edit: "Butter Edit", editDesc: "แต่งรูป · Mac · Windows", more: "ดูวิดีโอเพิ่มเติม ›", mail: "อีเมล" },
+    vi:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Máy ảnh màu phim · iPhone · Android", edit: "Butter Edit", editDesc: "Chỉnh sửa ảnh · Mac · Windows", more: "Xem thêm video ›", mail: "Email" },
+    id:        { yt: "YouTube · Somang Video", ig: "Instagram", cam: "Butter Camera", camDesc: "Kamera nuansa film · iPhone · Android", edit: "Butter Edit", editDesc: "Editor foto · Mac · Windows", more: "Video lainnya ›", mail: "Email" }
+  };
+  function match(tag) {
+    tag = (tag || "").toLowerCase();
+    var base = tag.split("-")[0];
+    if (base === "ko") return "ko";
+    if (base === "zh") return /hant|tw|hk|mo/.test(tag) ? "zh-Hant" : "zh-Hans";
+    if (base === "pt") return "pt-BR";
+    if (base === "in") return "id";  // 옛 안드로이드는 인도네시아어를 in으로 적는다
+    return T[base] ? base : null;
+  }
+  var asked = new URLSearchParams(location.search).get("lang");
+  var tags = asked ? [asked] : (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]);
+  var lang = null;
+  for (var i = 0; i < tags.length && !lang; i++) lang = match(tags[i]);
+  lang = lang || "en";
+  if (lang === "ko") return;
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t[el.dataset.i]; });
+  document.querySelectorAll("[data-i-label]").forEach(function (el) { el.setAttribute("aria-label", t[el.dataset.iLabel]); });
+})();
+</script>
+<script>
+// 최신 영상 6개 — videos.json은 GitHub 작업이 6시간마다 채널 RSS로 갱신한다.
+fetch("videos.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (list) {
+  var grid = document.getElementById("vgrid");
+  list.slice(0, 6).forEach(function (v) {
+    var a = document.createElement("a"); a.href = v.url;
+    var img = document.createElement("img"); img.src = v.thumb; img.alt = ""; img.loading = "lazy";
+    var t = document.createElement("span"); t.textContent = v.title;
+    a.append(img, t); grid.append(a);
+  });
+}).catch(function () { document.querySelector(".videos").hidden = true; });
+</script>
+<script>
+// 휴대폰이면 그 기기의 스토어로, 컴퓨터면 원래 주소(홈페이지)로 보낸다.
+(function () {
+  var ua = navigator.userAgent;
+  var os = /Android/i.test(ua) ? "android"
+    : (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? "ios" : null;
+  if (!os) return;
+  document.querySelectorAll("a[data-" + os + "]").forEach(function (a) { a.href = a.dataset[os]; });
+})();
+</script>
+</body>
+</html>
